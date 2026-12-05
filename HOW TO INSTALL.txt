@@ -1,0 +1,56 @@
+KING VEGAS 1.0 - HOW TO INSTALL
+================================
+
+Your old King Vegas stays installed. The new one keeps its own settings, and it read your
+old folders, look, profiles and favorites the first time it started.
+
+
+ON THE PC
+---------
+1. Press the Windows key + R.
+2. Paste this and press Enter:
+   %LOCALAPPDATA%\Programs\King Vegas\King Vegas 1.0.exe
+3. King Vegas opens. From now on there is a "King Vegas" shortcut (with the crown) on your
+   desktop and in the Start menu.
+
+If Windows says "Windows protected your PC": click "More info", then "Run anyway".
+That only means the program has no paid signature yet.
+
+
+ON THE XBOX (Dev Mode)
+----------------------
+You need: the Xbox in Dev Mode, and this PC on the same network.
+
+1. On the Xbox, open Dev Home. Write down the address under "Remote Access"
+   (it looks like https://192.168.1.50:11443).
+2. On this PC, open that address in Edge. If Edge warns about the connection,
+   click "Advanced", then "Continue". Sign in with your Dev Mode user name and password.
+3. Click "Add" (under "My games & apps").
+4. Click "Choose File" and pick:
+   F:\Emulation\King Vegas 1.0\Xbox\KingVegasXbox_1.0.0.0_x64.msix
+   Then click "Next".
+5. Click "Choose File" again and pick ALL FIVE files in:
+   F:\Emulation\King Vegas 1.0\Xbox\Dependencies
+   Then click "Start". Wait for "Package successfully registered".
+6. On the Xbox, King Vegas is now in Dev Home. Open it.
+
+Your games drive: unplug it from the PC (Safely Remove), plug it into the Xbox, and
+choose "Use for media" if it asks (never "Format"). If games don't show, run
+"Fix Xbox Permissions.bat" on the PC again first (right-click > Run as administrator).
+
+The Xbox version starts games in your Dev Mode emulator apps: RetroArch, Dolphin, XBSX2,
+Xenia, PPSSPP, DuckStation, Flycast, Azahar, Cemu and Vita3K. Install the ones you use
+from the Xbox Dev Store, the same way.
+
+
+NEW IN 1.0
+----------
+- One King Vegas for PC and Xbox: same screens, favorites, profiles and play time.
+- Quick Resume: games you left show where you stopped; press to carry on.
+- Casino Floor, XMB and Cover Flow layouts (Settings > Look and feel > Layout).
+- High Roller VIP card (the "VIP" button), Beaten / Mastered stamps, "Been a while" row.
+- Sort and filter on every system page; search from anywhere (Ctrl+K, or LB + RB).
+- Game manuals and game music (from your gamelist.xml), per-game bezels
+  (put The Bezel Project files in F:\Emulation\bezels\<system>).
+- Phone remote (PC): Settings > Phone remote, then scan the code.
+- Update all emulators in one press (PC, Emulators tab).

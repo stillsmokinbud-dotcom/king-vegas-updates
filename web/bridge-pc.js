@@ -10,6 +10,9 @@
     if (!res.ok) throw new Error(d.error || 'The King Vegas program did not answer');
     return d.v;
   }
+  // tell the program this window is still open (and when it closes)
+  setInterval(() => { call('ping').catch(() => {}); }, 5000);
+  window.addEventListener('pagehide', () => { try { navigator.sendBeacon('/bye?t=' + encodeURIComponent(token)); } catch (e) {} });
   window.KVBridgePC = {
     platform: 'pc',
     info: () => call('info'),

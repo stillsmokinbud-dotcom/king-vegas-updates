@@ -82,6 +82,7 @@ func main() {
 	web, _ := fs.Sub(webFS, "web")
 	mux.HandleFunc("/bridge/", bridgeHandler)
 	mux.HandleFunc("/media", mediaHandler)
+	mux.HandleFunc("/bye", byeHandler)
 	mux.Handle("/", noCache(http.FileServer(http.FS(web))))
 	srv := &http.Server{Handler: guard(mux, port)}
 	go func() { _ = srv.Serve(ln) }()
@@ -94,14 +95,73 @@ func main() {
 		return
 	}
 	go makeShortcuts()
-	done := openWindow(url, filepath.Join(dataDir, "window"))
+	edgeDone := openWindow(url, filepath.Join(dataDir, "window"))
+	// Edge often hands the window to another of its processes and exits straight away, so
+	// "Edge closed" does not mean "the window closed". The page itself says it is alive.
 	select {
-	case <-done:
+	case <-windowGone(edgeDone):
 	case <-quitCh:
 		closeWindow()
 	}
 	stopGame()
 	logger.Printf("bye")
+}
+
+var life struct {
+	sync.Mutex
+	last  time.Time
+	seen  bool
+	byeAt time.Time
+}
+
+func alive() {
+	life.Lock()
+	life.last, life.seen, life.byeAt = time.Now(), true, time.Time{}
+	life.Unlock()
+}
+
+// The window closed: the page said goodbye (and did not come back within a few seconds,
+// as it does when it just reloads), or it stopped calling in for a long time while no game is
+// running, or Edge closed before the page ever started.
+func windowGone(edgeDone <-chan struct{}) <-chan struct{} {
+	out := make(chan struct{})
+	go func() {
+		start := time.Now()
+		for {
+			time.Sleep(time.Second)
+			life.Lock()
+			seen, last, bye := life.seen, life.last, life.byeAt
+			life.Unlock()
+			if !bye.IsZero() && time.Since(bye) > 4*time.Second && last.Before(bye) {
+				break
+			}
+			if seen && !gameRunning() && time.Since(last) > 3*time.Minute {
+				break
+			}
+			if !seen && time.Since(start) > 45*time.Second {
+				select {
+				case <-edgeDone:
+					logger.Printf("the window never started")
+					close(out)
+					return
+				default:
+				}
+			}
+		}
+		close(out)
+	}()
+	return out
+}
+
+func byeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Query().Get("t") != token {
+		http.Error(w, "no", http.StatusForbidden)
+		return
+	}
+	life.Lock()
+	life.byeAt = time.Now()
+	life.Unlock()
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func envOr(k, d string) string {
@@ -301,7 +361,8 @@ func bridge(name string, in map[string]any, str func(string) string) (any, error
 		default:
 		}
 		return true, nil
-	case "ready":
+	case "ready", "ping":
+		alive()
 		return true, nil
 	case "log":
 		logger.Printf("page: %s", str("m"))
