@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#08060e">
+<title>King Vegas Remote</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #08060e; color: #f2f2f7; font: 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding: 16px 16px 40px; }
+  h1 { font-size: 20px; letter-spacing: .2em; color: #f6c453; margin: 4px 0 14px; text-align: center; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 340px; margin: 0 auto 16px; }
+  button { font: inherit; color: inherit; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); border-radius: 16px; padding: 18px 0; font-size: 22px; font-weight: 700; }
+  button:active { background: rgba(246,196,83,.35); }
+  .a { background: #2f7d32; } .b { background: #b3261e; } .x { background: #1e5bb3; } .y { background: #b38f1e; }
+  .row { display: flex; gap: 10px; max-width: 340px; margin: 0 auto 10px; } .row button { flex: 1; font-size: 15px; padding: 14px 0; }
+  input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: inherit; font-size: 17px; margin: 14px 0 10px; }
+  .res { display: flex; flex-direction: column; gap: 8px; }
+  .g { display: flex; gap: 12px; align-items: center; text-align: left; padding: 8px; font-size: 15px; font-weight: 600; border-radius: 12px; }
+  .g img, .g span.n { width: 44px; height: 58px; object-fit: cover; border-radius: 6px; background: rgba(255,255,255,.08); flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+  .g small { display: block; font-weight: 400; color: #a3a9b8; }
+  #msg { text-align: center; color: #a3a9b8; font-size: 13px; min-height: 18px; }
+</style>
+</head>
+<body>
+<h1>♛ KING VEGAS</h1>
+<div class="pad">
+  <span></span><button data-k="ArrowUp">▲</button><span></span>
+  <button data-k="ArrowLeft">◀</button><button class="a" data-k="Enter">A</button><button data-k="ArrowRight">▶</button>
+  <button class="b" data-k="Escape">B</button><button data-k="ArrowDown">▼</button><button class="x" data-k=" ">X</button>
+</div>
+<div class="row"><button data-k="PageUp">◀ Tab</button><button data-k="f">★ Fav</button><button data-k="r">🎰 Spin</button><button data-k="PageDown">Tab ▶</button></div>
+<input id="q" type="search" placeholder="Search your games…" autocomplete="off">
+<div id="msg"></div>
+<div class="res" id="res"></div>
+<script>
+'use strict';
+const base = location.pathname.replace(/[^/]*$/, '');
+const msg = t => document.getElementById('msg').textContent = t || '';
+async function send(type, data) {
+  try { const r = await fetch(base + 'cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, data }) }); const d = await r.json(); if (d && d.error) msg(d.error); return d; }
+  catch (e) { msg('Lost the connection to King Vegas.'); return null; }
+}
+document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { if (navigator.vibrate) navigator.vibrate(12); send('key', { key: b.dataset.k }); }));
+let t = 0;
+document.getElementById('q').addEventListener('input', e => { clearTimeout(t); const q = e.target.value; t = setTimeout(async () => {
+  const res = document.getElementById('res'); if (!q.trim()) { res.replaceChildren(); return; }
+  const d = await send('search', { q }); if (!d || !d.games) return; msg(d.games.length ? '' : 'Nothing found.');
+  res.replaceChildren(...d.games.map(g => { const b = document.createElement('button'); b.className = 'g';
+    const pic = g.image ? Object.assign(document.createElement('img'), { src: base + 'media?p=' + encodeURIComponent(g.image), loading: 'lazy' }) : Object.assign(document.createElement('span'), { className: 'n', textContent: (g.name || '?')[0] });
+    const txt = document.createElement('div'); txt.textContent = g.name; const s = document.createElement('small'); s.textContent = g.sys + ' · tap to play'; txt.append(s);
+    b.append(pic, txt); b.onclick = async () => { msg('Starting ' + g.name + '…'); const r = await send('play', { id: g.id }); if (r && r.ok) msg('Playing ' + g.name + ' on the TV.'); }; return b; }));
+}, 250); });
+</script>
+</body>
+</html>

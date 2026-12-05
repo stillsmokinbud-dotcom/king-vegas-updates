@@ -310,6 +310,13 @@ func bridge(name string, in map[string]any, str func(string) string) (any, error
 		return true, nil
 	case "screen":
 		return true, nil
+	case "remoteStart":
+		return remoteStart()
+	case "remotePoll":
+		return remotePoll(), nil
+	case "remoteReply":
+		remoteReply(str("rid"), in["data"])
+		return true, nil
 	}
 	return nil, errors.New("unknown request " + name)
 }

@@ -136,7 +136,7 @@ namespace KingVegasXbox
                 var di = new DirectoryInfo(p);
                 foreach (var e in di.EnumerateFileSystemInfos())
                 {
-                    var isDir = (e.Attributes & FileAttributes.Directory) != 0;
+                    var isDir = (e.Attributes & System.IO.FileAttributes.Directory) != 0;
                     var o = new JsonObject
                     {
                         ["name"] = JsonValue.CreateStringValue(e.Name),

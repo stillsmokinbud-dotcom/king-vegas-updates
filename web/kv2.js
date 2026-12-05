@@ -235,6 +235,53 @@ window.KV2 = (() => {
     if (groups[0]) fill(groups[0]).then(() => { if (!restoreFocus()) setFocus(flow.firstElementChild, true); });
   }
 
+  // ---------- phone remote (PC) ----------
+  let remoteOn = false;
+  K.openRemote = async () => {
+    const B = window.KVBridgePC;
+    if (window.KVE.platform !== 'pc' || !B || !B.remoteStart) { toast('The phone remote works with King Vegas on the PC.'); return; }
+    let r; try { r = await B.remoteStart(); } catch (e) { toast(e.message, true); return; }
+    const qr = qrcode(0, 'M'); qr.addData(r.url); qr.make();
+    const pic = h('div', { class: 'kv-qr' }); pic.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true });
+    const o = openOverlay(h('div', { class: 'sheet narrow' }, h('div', { class: 'body', style: 'display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center' },
+      h('div', { class: 'eyebrow' }, 'Phone remote'), h('h1', { style: 'font-size:28px;margin:0' }, 'Scan this with your phone'), pic,
+      h('p', { class: 'dim', style: 'margin:0' }, 'Your phone has to be on the same Wi-Fi as this PC. Then use it to move around, search your games and start one on the TV.'),
+      h('code', { style: 'font-size:13px;word-break:break-all' }, r.url),
+      h('p', { class: 'dim', style: 'margin:0;font-size:13px' }, 'The first time, Windows may ask whether King Vegas may use the network: choose Allow (private networks).'),
+      h('div', { class: 'btns' }, h('button', { class: 'btn primary f', 'data-first': true, onclick: () => closeOverlay(o) }, 'Done')))));
+    if (!remoteOn) { remoteOn = true; remoteLoop(B); }
+  };
+  async function remoteLoop(B) {
+    for (;;) {
+      let cmds = []; try { cmds = (await B.remotePoll()) || []; } catch (e) { await new Promise(r => setTimeout(r, 3000)); }
+      for (const c of cmds) {
+        let out = { ok: true };
+        try {
+          const d = c.data || {};
+          if (c.type === 'key') { if (window.FX && FX.wake) FX.wake(); document.dispatchEvent(new KeyboardEvent('keydown', { key: d.key, bubbles: true })); }
+          else if (c.type === 'search') { const list = await api('/api/search?q=' + encodeURIComponent(d.q || '')); const byId = Object.fromEntries(S.systems.map(s => [s.id, s.short])); out = { games: list.slice(0, 40).map(g => ({ id: g.id, name: g.name, sys: byId[g.system] || g.system, image: g.image })) }; }
+          else if (c.type === 'play') { const g = await api('/api/game?id=' + encodeURIComponent(d.id)); if (!g || !g.id) throw new Error('That game is gone'); while ($('#overlays').lastElementChild && !$('#overlays').lastElementChild._locked) closeOverlay(); await play(g); }
+        } catch (e) { out = { error: e.message }; }
+        B.remoteReply(c.rid, out).catch(() => {});
+      }
+    }
+  }
+
+  // ---------- the 1.0 settings ----------
+  const baseSettings = views.settings;
+  views.settings = (root, p) => {
+    baseSettings(root, p);
+    const isPC = window.KVE.platform === 'pc';
+    const items = [
+      h('button', { class: 'item f', 'data-key': 'vip', onclick: K.openHighRoller }, h('div', { class: 'grow' }, h('div', { class: 't' }, 'High Roller card'), h('div', { class: 's' }, 'Your VIP card: chips, level, top games and the whole house.')), h('span', { class: 'chip ok' }, (S.highRoller || {}).tier || 'Bronze')),
+      isPC ? h('button', { class: 'item f', 'data-key': 'remote', onclick: K.openRemote }, h('div', { class: 'grow' }, h('div', { class: 't' }, 'Phone remote'), h('div', { class: 's', style: 'white-space:normal' }, 'Scan a code with your phone, then move around, search and start games from it.')), h('span', { class: 'chip' }, remoteOn ? 'On' : 'Off')) : null,
+      isPC ? h('div', { class: 'item f info', 'data-key': 'discord' }, h('div', { class: 'grow' }, h('div', { class: 't' }, 'Discord status'), h('div', { class: 's', style: 'white-space:normal' }, 'Shows the game you are playing on your Discord profile. Needs a free Discord application ID saved in discord.txt in ' + S.dataDir + '.'))) : null,
+    ];
+    const first = root.querySelector('.section.two');
+    const sec = h('div', { class: 'section' }, h('h2', {}, 'New in King Vegas 1.0'), h('div', { class: 'list' }, items));
+    if (first) first.after(sec); else root.append(sec);
+  };
+
   setTimeout(addVipButton, 0);
   document.addEventListener('DOMContentLoaded', addVipButton);
   return K;

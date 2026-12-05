@@ -28,6 +28,9 @@
     log: m => call('log', { m }).catch(() => {}),
     presence: p => call('presence', p || {}).catch(() => {}),
     moveToScreen: i => call('screen', { i }),
+    remoteStart: () => call('remoteStart'),
+    remotePoll: () => call('remotePoll'),
+    remoteReply: (rid, data) => call('remoteReply', { rid, data }),
     mediaUrl: p => '/media?p=' + encodeURIComponent(p) + '&t=' + encodeURIComponent(token),
   };
 })();

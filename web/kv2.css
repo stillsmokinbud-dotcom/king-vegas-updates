@@ -81,3 +81,6 @@
 .kv-cf .card { --d: 0; margin: 0 -18px; transition: transform .35s ease, filter .35s ease; z-index: calc(20 - max(var(--d), -1 * var(--d)));
   transform: rotateY(calc(clamp(-1, var(--d), 1) * -55deg)) translateZ(calc(max(var(--d), -1 * var(--d)) * -60px)) scale(.92); filter: brightness(.65); }
 .kv-cf .card.kv-cf-mid { transform: translateZ(80px) scale(1.18); filter: none; margin: 0 26px; }
+
+/* ---------- phone remote ---------- */
+.kv-qr { width: 260px; height: 260px; background: #fff; border-radius: 16px; padding: 8px; } .kv-qr svg { width: 100%; height: 100%; display: block; }
