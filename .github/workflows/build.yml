@@ -53,7 +53,7 @@ jobs:
           Get-ChildItem -Recurse xbox/dist -Include *.msix | ForEach-Object { Copy-Item $_.FullName out/ }
           New-Item -ItemType Directory -Force out/Dependencies | Out-Null
           # only the helper packages an Xbox (x64) needs
-          Get-ChildItem -Recurse xbox/dist -Include *.appx | Where-Object { $_.Name -notmatch 'ARM|x86|Desktop' } | ForEach-Object { Copy-Item $_.FullName out/Dependencies/ }
+          Get-ChildItem -Recurse xbox/dist -Include *.appx | Where-Object { $_.Name -notmatch 'ARM|x86' } | ForEach-Object { Copy-Item $_.FullName out/Dependencies/ }
           Copy-Item xbox/KingVegas.cer out/
           Get-ChildItem out
       - uses: actions/upload-artifact@v4
