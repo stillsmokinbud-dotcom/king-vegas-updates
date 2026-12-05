@@ -21,3 +21,4 @@ func padName() string                                { return "" }
 func watchLeaveButtons(cmd *exec.Cmd)                {}
 func screens() []map[string]any                      { return []map[string]any{} }
 func setPresence(game, system string)                {}
+func makeShortcuts()                                 {}

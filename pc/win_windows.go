@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -206,5 +207,39 @@ func watchLeaveButtons(cmd *exec.Cmd) {
 }
 
 func screens() []map[string]any { return []map[string]any{} }
+
+// The first time it runs, King Vegas puts a shortcut with the crown on the desktop and in the
+// Start menu, pointing at wherever this program is.
+func makeShortcuts() {
+	exe, err := os.Executable()
+	if err != nil {
+		return
+	}
+	ico := filepath.Join(dataDir, "kingvegas.ico")
+	if png, err := webFS.ReadFile("web/favicon.png"); err == nil {
+		// an .ico file can simply hold a PNG picture
+		hdr := []byte{0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 32, 0}
+		n := uint32(len(png))
+		hdr = append(hdr, byte(n), byte(n>>8), byte(n>>16), byte(n>>24), 22, 0, 0, 0)
+		_ = os.WriteFile(ico, append(hdr, png...), 0o644)
+	}
+	home, _ := os.UserHomeDir()
+	targets := []string{
+		filepath.Join(home, "Desktop", "King Vegas.lnk"),
+		filepath.Join(os.Getenv("APPDATA"), "Microsoft", "Windows", "Start Menu", "Programs", "King Vegas.lnk"),
+	}
+	for _, lnk := range targets {
+		if fileExists(lnk) {
+			continue
+		}
+		q := func(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
+		ps := "$s=(New-Object -ComObject WScript.Shell).CreateShortcut(" + q(lnk) + ");$s.TargetPath=" + q(exe) + ";$s.WorkingDirectory=" + q(filepath.Dir(exe)) + ";$s.IconLocation=" + q(ico) + ";$s.Description='King Vegas';$s.Save()"
+		c := exec.Command("powershell", "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", ps)
+		c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
+		if err := c.Run(); err != nil {
+			logger.Printf("shortcut %s: %v", lnk, err)
+		}
+	}
+}
 
 func setPresence(game, system string) { discordPresence(game, system) }

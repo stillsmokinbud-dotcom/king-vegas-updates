@@ -93,6 +93,7 @@ func main() {
 		<-quitCh
 		return
 	}
+	go makeShortcuts()
 	done := openWindow(url, filepath.Join(dataDir, "window"))
 	select {
 	case <-done:

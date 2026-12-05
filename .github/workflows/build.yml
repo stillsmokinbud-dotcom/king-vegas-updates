@@ -26,6 +26,40 @@ jobs:
           GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o dist/KingVegas.exe .
       - uses: actions/upload-artifact@v4
         with: { name: KingVegas-PC, path: pc/dist/KingVegas.exe }
+  pc-check:
+    # starts KingVegas.exe on a real Windows machine and talks to it like the window does
+    runs-on: windows-2022
+    needs: pc
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: KingVegas-PC, path: kv }
+      - name: Start King Vegas and check it answers
+        shell: pwsh
+        run: |
+          $env:KV_NOWINDOW = '1'; $env:KV_PORT = '47811'; $env:KV_DATADIR = "$env:RUNNER_TEMP\kvdata"
+          $p = Start-Process -FilePath kv\KingVegas.exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Start-Sleep -Seconds 4
+          $url = (Get-Content out.txt | Where-Object { $_ -like 'http*' } | Select-Object -First 1)
+          if (-not $url) { Get-Content err.txt; throw 'King Vegas did not start' }
+          $t = ($url -split 't=')[1]
+          $page = Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:47811/index.html"
+          if ($page.Content -notmatch 'engine.js') { throw 'the screen was not served' }
+          $h = @{ 'X-KV' = $t; 'Content-Type' = 'application/json' }
+          $info = Invoke-RestMethod -Method Post -Headers $h -Uri http://127.0.0.1:47811/bridge/info -Body '{}'
+          "platform: " + $info.v.platform + "  data: " + $info.v.dataDir
+          $drives = Invoke-RestMethod -Method Post -Headers $h -Uri http://127.0.0.1:47811/bridge/drives -Body '{}'
+          "drives: " + ($drives.v -join ', ')
+          $w = Invoke-RestMethod -Method Post -Headers $h -Uri http://127.0.0.1:47811/bridge/write -Body (@{ p = "$env:RUNNER_TEMP\kvdata\t.json"; text = 'hello' } | ConvertTo-Json)
+          $r = Invoke-RestMethod -Method Post -Headers $h -Uri http://127.0.0.1:47811/bridge/read -Body (@{ p = "$env:RUNNER_TEMP\kvdata\t.json" } | ConvertTo-Json)
+          if ($r.v -ne 'hello') { throw 'read/write failed' }
+          $l = Invoke-RestMethod -Method Post -Headers $h -Uri http://127.0.0.1:47811/bridge/list -Body (@{ p = 'C:\Windows' } | ConvertTo-Json)
+          "C:\Windows has " + $l.v.Count + " entries"
+          $open = $true; try { Invoke-RestMethod -Method Post -Uri http://127.0.0.1:47811/bridge/info -Body '{}' | Out-Null } catch { $open = $false }
+          if ($open) { throw 'answered without the key' } else { 'refused without the key: good' }
+          $q = Invoke-RestMethod -Method Post -Headers $h -Uri http://127.0.0.1:47811/bridge/quit -Body '{}'
+          Start-Sleep -Seconds 2
+          if (-not $p.HasExited) { Stop-Process $p; throw 'did not quit' }
+          'ALL PC CHECKS PASSED'
   xbox:
     runs-on: windows-2022
     needs: test
@@ -61,7 +95,7 @@ jobs:
   publish:
     # puts the finished files in the "builds" branch, where King Vegas and its helpers can fetch them
     runs-on: ubuntu-latest
-    needs: [pc, xbox]
+    needs: [pc, pc-check, xbox]
     permissions:
       contents: write
     steps:
