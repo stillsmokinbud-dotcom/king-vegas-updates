@@ -12,6 +12,15 @@
     return engine;
   })();
   ready.catch(e => { document.body.insertAdjacentHTML('beforeend', '<div class="toast bad" style="position:fixed;bottom:20px;left:20px;z-index:99">King Vegas could not start: ' + String(e && e.message || e).replace(/</g, '&lt;') + '</div>'); });
+  // On the Xbox the web view may also turn controller presses into arrow keys. King Vegas
+  // reads the controller itself, so those copies are ignored (otherwise every press counts twice).
+  if (B.platform === 'xbox') {
+    try { navigator.gamepadInputEmulation = 'gamepad'; } catch (e) {}
+    let padAt = 0;
+    (function watch() { requestAnimationFrame(watch); try { const gp = [...navigator.getGamepads()].find(g => g && g.connected); if (gp && (gp.buttons.some(b => b && b.pressed) || gp.axes.some(a => Math.abs(a) > 0.5))) padAt = performance.now(); } catch (e) {} })();
+    const PAD_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape', 'Backspace', ' ']);
+    window.addEventListener('keydown', e => { if ((PAD_KEYS.has(e.key) || /^Gamepad/.test(e.key)) && performance.now() - padAt < 150) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  }
   window.KVE = {
     ready,
     api: async (path, body) => (await ready).api(path, body),
