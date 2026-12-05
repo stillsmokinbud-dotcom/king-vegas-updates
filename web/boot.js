@@ -21,11 +21,22 @@
     const PAD_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape', 'Backspace', ' ']);
     window.addEventListener('keydown', e => { if ((PAD_KEYS.has(e.key) || /^Gamepad/.test(e.key)) && performance.now() - padAt < 150) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
+  // Size of text and pictures: "Automatic" grows everything to suit big screens (as 0.9.x did),
+  // or the size picked in Settings.
+  const autoScale = () => Math.round(Math.min(2.75, Math.max(1.1, 1.1 * Math.min(window.innerHeight / 900, window.innerWidth / 1600))) * 100 / 5) * 5;
+  function applyScale() {
+    const st = engine && engine._debug.settings();
+    const pick = st && st.uiScale ? st.uiScale : autoScale();
+    document.documentElement.style.zoom = pick / 100;
+  }
+  ready.then(applyScale).catch(() => {});
+  window.addEventListener('resize', () => { clearTimeout(applyScale.t); applyScale.t = setTimeout(applyScale, 200); });
   window.KVE = {
     ready,
     api: async (path, body) => (await ready).api(path, body),
     media: p => p ? B.mediaUrl(p) : '',
     sysart: (s, kind) => { const p = engine && engine.sysArtPath(s.id, kind === 'bg' ? 'bg' : kind); return p ? B.mediaUrl(p) : ''; },
     platform: B.platform,
+    autoScale, applyScale,
   };
 })();

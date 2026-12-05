@@ -681,7 +681,7 @@
         return { name, count: list.length, games: list };
       }).sort((a, b) => a.name.localeCompare(b.name));
       const pub = Object.assign({}, settings); delete pub.cheevosPass; delete pub.ssPass; delete pub.raKey; delete pub.tune;
-      pub.cheevosSet = !!settings.cheevosPass; pub.ssSet = !!settings.ssPass; pub.ssDev = false; pub.uiScaleAuto = info.uiScaleAuto || 100; pub.screens = info.screens || [];
+      pub.cheevosSet = !!settings.cheevosPass; pub.ssSet = !!settings.ssPass; pub.ssDev = false; pub.uiScaleAuto = (G.KVE && G.KVE.autoScale) ? G.KVE.autoScale() : (info.uiScaleAuto || 100); pub.screens = info.screens || [];
       pub.userBackground = !!info.userBackground; pub.customSound = !!info.customSound;
       return {
         version: VERSION, platform: B.platform, libVer, total: all.length, scanning,
