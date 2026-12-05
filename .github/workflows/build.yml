@@ -50,8 +50,28 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          Get-ChildItem -Recurse xbox/dist -Include *.msix,*.appx | ForEach-Object { Copy-Item $_.FullName out/ }
+          Get-ChildItem -Recurse xbox/dist -Include *.msix | ForEach-Object { Copy-Item $_.FullName out/ }
+          New-Item -ItemType Directory -Force out/Dependencies | Out-Null
+          # only the helper packages an Xbox (x64) needs
+          Get-ChildItem -Recurse xbox/dist -Include *.appx | Where-Object { $_.Name -notmatch 'ARM|x86|Desktop' } | ForEach-Object { Copy-Item $_.FullName out/Dependencies/ }
           Copy-Item xbox/KingVegas.cer out/
           Get-ChildItem out
       - uses: actions/upload-artifact@v4
         with: { name: KingVegas-Xbox, path: out/ }
+  publish:
+    # puts the finished files in the "builds" branch, where King Vegas and its helpers can fetch them
+    runs-on: ubuntu-latest
+    needs: [pc, xbox]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: files }
+      - name: Save to the builds branch
+        run: |
+          mkdir pub && cp -r files/KingVegas-PC/* pub/ && mkdir -p pub/xbox && cp -r files/KingVegas-Xbox/* pub/xbox/
+          cd pub
+          echo "Built from ${GITHUB_SHA} on $(date -u +%Y-%m-%dT%H:%MZ)" > BUILD.txt
+          git init -q -b builds && git add -A
+          git -c user.name="King Vegas Builder" -c user.email="noreply@github.com" commit -q -m "King Vegas build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" builds

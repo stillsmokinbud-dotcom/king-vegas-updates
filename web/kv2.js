@@ -267,6 +267,18 @@ window.KV2 = (() => {
     }
   }
 
+  // ---------- Emulators tab: update everything in one go ----------
+  const baseEmus = views.emulators;
+  views.emulators = (root, p) => {
+    baseEmus(root, p);
+    if (window.KVE.platform !== 'pc') return;
+    const n = (S.emulators || []).filter(e => e.installed && e.downloadable).length;
+    if (!n) return;
+    const head = root.querySelector('.section');
+    head.append(h('div', { class: 'btns', style: 'margin-top:12px' }, h('button', { class: 'btn primary f', 'data-key': 'updall', onclick: async () => {
+      try { const r = await api('/api/update-all', {}); toast('Updating ' + r.count + ' emulators… you can keep browsing.'); pollStatus(); } catch (e) { toast(e.message, true); } } }, '⟳ Update all ' + n + ' emulators')));
+  };
+
   // ---------- the 1.0 settings ----------
   const baseSettings = views.settings;
   views.settings = (root, p) => {

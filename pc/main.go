@@ -310,6 +310,10 @@ func bridge(name string, in map[string]any, str func(string) string) (any, error
 		return true, nil
 	case "screen":
 		return true, nil
+	case "install":
+		return true, startInstall(in)
+	case "jobs":
+		return jobList(), nil
 	case "remoteStart":
 		return remoteStart()
 	case "remotePoll":

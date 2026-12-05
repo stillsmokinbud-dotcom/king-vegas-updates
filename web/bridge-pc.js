@@ -28,6 +28,8 @@
     log: m => call('log', { m }).catch(() => {}),
     presence: p => call('presence', p || {}).catch(() => {}),
     moveToScreen: i => call('screen', { i }),
+    install: spec => call('install', spec),
+    jobs: () => call('jobs'),
     remoteStart: () => call('remoteStart'),
     remotePoll: () => call('remotePoll'),
     remoteReply: (rid, data) => call('remoteReply', { rid, data }),

@@ -408,7 +408,7 @@
         return list.map(([emu, core]) => ({ emu, core: core || '', label: (xboxEmus[emu] || { name: emu }).name + (core ? ' · ' + core : ''), installed: true, downloadable: false }));
       }
       return (s.run || []).map(r => { const e = catalog.emulators[r.emu] || { name: r.emu }; const found = emuStatus[r.emu + (r.core ? ':' + r.core : '')] || emuStatus[r.emu];
-        return { emu: r.emu, core: r.core || '', label: e.name + (r.core ? ' · ' + r.core : ''), installed: !!(found && found.ok), downloadable: !!e.download && !(found && found.ok) }; });
+        return { emu: r.emu, core: r.core || '', label: e.name + (r.core ? ' · ' + r.core : ''), installed: !!(found && found.ok), downloadable: r.core ? !!catalog.coreUrl : !!e.download }; });
     }
     const emuStatus = {};      // filled in by checkEmulators (PC)
     async function checkEmulators() {
@@ -566,9 +566,7 @@
       if (running) throw new Error('A game is already running.');
       const g = byId.get(id); if (!g) throw new Error('That game is not in the library any more. Try rescanning.');
       const opt = pickOption(g); if (!opt) throw new Error('No emulator is set up for this system yet.');
-      const q = resume ? quickOf(g) : null;
-      let extraCfg = '';
-      if (q || resume) extraCfg = await resumeConfig(g);
+      const extraCfg = opt.emu === 'retroarch' ? await retroarchConfig(g, !!resume) : '';
       if (isXbox()) {
         const em = xboxEmus[opt.emu]; if (!em) throw new Error(opt.label + ' is not set up for the Xbox.');
         const extra = extraCfg ? ' --appendconfig "' + extraCfg + '"' : '';
@@ -583,9 +581,9 @@
       if (opt.emu === 'native') { await beginGame(g, opt); await B.launch({ exe: g.launch, args: [], cwd: dir(g.launch), shell: true }); return { ok: true }; }
       const e = catalog.emulators[opt.emu];
       const st = emuStatus[opt.emu];
-      if (!st || !st.ok) return { need: { emu: opt.emu, core: opt.core, label: e.name, downloadable: false, note: e.note || '', site: e.site || '', folder: join(settings.emuDir || '(emulators folder)', e.dir || opt.emu) } };
+      if (!st || !st.ok) return { need: { emu: opt.emu, core: '', label: e.name, downloadable: !!e.download && !!B.install, note: e.note || '', site: e.site || '', folder: join(settings.emuDir || '(emulators folder)', e.dir || opt.emu) } };
       let core = '';
-      if (opt.core) { const cs = emuStatus[opt.emu + ':' + opt.core]; if (!cs || !cs.ok) return { need: { emu: opt.emu, core: opt.core, label: e.name + ' · ' + opt.core, downloadable: false, note: 'This RetroArch core is not installed. In RetroArch: Main Menu > Online Updater > Core Downloader > ' + opt.core + '.', site: '', folder: join(dir(st.path), 'cores') } }; core = cs.path; }
+      if (opt.core) { const cs = emuStatus[opt.emu + ':' + opt.core]; if (!cs || !cs.ok) return { need: { emu: opt.emu, core: opt.core, label: e.name + ' · ' + opt.core, downloadable: !!catalog.coreUrl && !!B.install, note: 'This RetroArch core is not installed. In RetroArch: Main Menu > Online Updater > Core Downloader > ' + opt.core + '.', site: '', folder: join(dir(st.path), 'cores') } }; core = cs.path; }
       const args = [];
       for (const a of e.args || []) {
         if (a === '{core}') args.push(core); else if (a === '{rom}') args.push(g.launch); else args.push(a.replace('{rom}', g.launch).replace('{core}', core));
@@ -596,11 +594,31 @@
       if (r && r.ok === false) { await endGame(false); throw new Error(r.error || 'The emulator did not start.'); }
       return { ok: true };
     }
-    async function resumeConfig(g) {
-      // a tiny RetroArch config added on top of yours: load the auto save state, and keep one when leaving
+    // A small RetroArch config added on top of yours for each game: your Picture and play
+    // options, Quick Resume (keep a save when you leave; load it when you pick Resume) and a
+    // bezel if <Emulation>\bezels has one for this game or system (The Bezel Project format).
+    async function retroarchConfig(g, resume) {
       const root = (settings.romRoots || [])[0]; if (!root) return '';
-      const f = join(emuRootOf(root), 'kingvegas', 'resume.cfg');
-      await B.write(f, 'savestate_auto_load = "true"\nsavestate_auto_save = "true"\nsavestate_thumbnail_enable = "true"\n').catch(() => {});
+      const eroot = emuRootOf(root);
+      const t = tuneView('game:' + g.id).options.reduce((m, o) => (m[o.key] = o.effective, m), {});
+      const lines = [];
+      const yes = v => v ? '"true"' : '"false"';
+      lines.push('video_smooth = ' + yes(t.smooth === 'on'));
+      lines.push('rewind_enable = ' + yes(t.rewind === 'on'));
+      const keep = t.resume !== 'off';
+      lines.push('savestate_auto_save = ' + yes(keep), 'savestate_auto_load = ' + yes(keep && resume), 'savestate_thumbnail_enable = "true"');
+      let bezel = '';
+      if (t.bezel !== 'off') {
+        for (const r of settings.romRoots || []) {
+          const bd = join(emuRootOf(r), 'bezels', g.system);
+          for (const c of [join(bd, noExt(g.file) + '.cfg'), join(bd, cleanName(g.file) + '.cfg'), join(emuRootOf(r), 'bezels', g.system + '.cfg')]) { if (await B.exists(c) === 'file') { bezel = c; break; } }
+          if (bezel) break;
+        }
+      }
+      if (bezel) lines.push('input_overlay_enable = "true"', 'input_overlay = "' + bezel + '"', 'input_overlay_opacity = "1.000000"', 'input_overlay_hide_in_menu = "false"');
+      else if (t.bezel === 'off') lines.push('input_overlay_enable = "false"');
+      const f = join(eroot, 'kingvegas', 'launch.cfg');
+      try { await B.write(f, lines.join('\n') + '\n'); } catch (e) { return ''; }
       return f;
     }
     async function beginGame(g, opt) {
@@ -678,7 +696,7 @@
     function emulatorList() {
       if (isXbox()) return Object.entries(xboxEmus).map(([id, e]) => ({ id, name: e.name, installed: true, downloadable: false, path: 'Xbox app: ' + e.scheme + ':', usedBy: SYS.filter(s => (XBOX_RUN[s.id] || []).some(r => r[0] === id)).map(s => s.short), note: '' }));
       return Object.entries(catalog.emulators).filter(([id]) => id !== 'native').map(([id, e]) => ({ id, name: e.name, license: e.license || '', site: e.site || '', installed: !!(emuStatus[id] && emuStatus[id].ok),
-        path: (emuStatus[id] || {}).path || '', downloadable: false, folder: join(settings.emuDir || '(emulators folder)', e.dir || id), note: e.note || '',
+        path: (emuStatus[id] || {}).path || '', downloadable: !!e.download && !!B.install, folder: join(settings.emuDir || '(emulators folder)', e.dir || id), note: e.note || '',
         usedBy: SYS.filter(s => (s.run || []).some(r => r.emu === id)).map(s => s.short) }));
     }
 
@@ -794,8 +812,36 @@
     H['/api/tune'] = q => tuneView(q.scope);
     H['/api/tune/set'] = b => { setTune(b.scope, b.key, b.value); saveSoon(); return {}; };
     H['/api/achievements'] = () => ({ setup: true });
-    H['/api/install'] = () => { throw new Error('Downloading emulators is not in this version yet. Put the emulator in your emulators folder and press Rescan.'); };
-    H['/api/update-emulator'] = H['/api/install'];
+    // ---------- downloading emulators and cores (PC) ----------
+    function installSpec(emu, core) {
+      const e = catalog.emulators[emu]; need(e, 'Unknown emulator');
+      need(!isXbox(), 'On the Xbox, emulators are installed with the Xbox Device Portal.');
+      need(settings.emuDir, 'Choose an emulators folder in Settings first.');
+      if (core) {
+        const ra = emuStatus.retroarch; need(ra && ra.ok, 'Install RetroArch first.');
+        return { key: emu + ':' + core, label: e.name + ' · ' + core, url: catalog.coreUrl.replace('{core}', core), dest: join(dir(ra.path), 'cores') };
+      }
+      need(e.download, e.name + ' cannot be downloaded automatically. Get it from ' + (e.site || 'its website') + '.');
+      const dest = emuStatus[emu] && emuStatus[emu].ok ? dir(emuStatus[emu].path) : join(settings.emuDir, e.dir || emu);
+      return { key: emu, label: e.name, url: e.download.type === 'url' ? e.download.url : '', repo: e.download.repo || '', match: e.download.match || '', exclude: e.download.exclude || '', dest, portable: e.portable || '' };
+    }
+    H['/api/install'] = async b => { await B.install(installSpec(b.emu, b.core)); watchJobs(); return {}; };
+    H['/api/update-emulator'] = async b => { await B.install(installSpec(b.emu, '')); watchJobs(); return {}; };
+    H['/api/update-all'] = async () => {
+      const list = Object.entries(catalog.emulators).filter(([id, e]) => e.download && emuStatus[id] && emuStatus[id].ok);
+      for (const [id] of list) await B.install(installSpec(id, '')).catch(() => {});
+      watchJobs(); return { count: list.length };
+    };
+    let jobTimer = 0, jobsSeen = '';
+    function watchJobs() {
+      clearTimeout(jobTimer);
+      jobTimer = setTimeout(async () => {
+        jobs = (await B.jobs().catch(() => [])) || [];
+        const doneNow = jobs.filter(j => j.stage === 'done').map(j => j.key).join(',');
+        if (doneNow !== jobsSeen) { jobsSeen = doneNow; await checkEmulators(); libVer++; }
+        if (jobs.some(j => j.stage !== 'done' && j.stage !== 'error')) watchJobs();
+      }, 700);
+    }
     H['/api/update/check'] = () => ({ update: null });
     H['/api/update'] = () => ({});
     H['/api/bios/import'] = () => ({ copied: [], already: false });
@@ -826,7 +872,7 @@
 
     // ---------- picture and play options (RetroArch) ----------
     const TUNE = [
-      { key: 'bezel', group: 'Picture', label: 'Borders', help: 'A frame around the picture.', choices: [{ v: 'off', label: 'Off' }, { v: 'room', label: 'Living room' }] },
+      { key: 'bezel', group: 'Picture', label: 'Bezels', help: 'A frame around the picture. Put bezels from The Bezel Project in the "bezels" folder next to your games folder (one folder per system); a game gets its own bezel, or the system\'s.', choices: [{ v: 'on', label: 'When there is one' }, { v: 'off', label: 'Off' }] },
       { key: 'smooth', group: 'Picture', label: 'Smooth picture', help: 'Softens the big pixels.', choices: [{ v: 'off', label: 'Off' }, { v: 'on', label: 'On' }] },
       { key: 'rewind', group: 'Play', label: 'Rewind', help: 'Lets you go back a few seconds.', choices: [{ v: 'off', label: 'Off' }, { v: 'on', label: 'On' }] },
       { key: 'resume', group: 'Play', label: 'Quick Resume', help: 'Keep a save when you leave a game, and offer to pick up where you stopped.', choices: [{ v: 'on', label: 'On' }, { v: 'off', label: 'Off' }] },
