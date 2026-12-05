@@ -1,0 +1,4337 @@
+{
+ "emulators": {
+  "retroarch": {
+   "name": "RetroArch",
+   "exe": [
+    "retroarch.exe"
+   ],
+   "args": [
+    "-L",
+    "{core}",
+    "{rom}",
+    "-f"
+   ],
+   "download": {
+    "type": "url",
+    "url": "https://buildbot.libretro.com/stable/1.21.0/windows/x86_64/RetroArch.7z"
+   },
+   "site": "https://www.retroarch.com",
+   "license": "GPL-3.0"
+  },
+  "duckstation": {
+   "name": "DuckStation",
+   "exe": [
+    "duckstation-qt-x64-ReleaseLTCG.exe",
+    "duckstation-qt-x64-Release.exe",
+    "duckstation-qt.exe"
+   ],
+   "args": [
+    "-batch",
+    "-fullscreen",
+    "--",
+    "{rom}"
+   ],
+   "portable": "portable.txt",
+   "download": {
+    "type": "github",
+    "repo": "stenzek/duckstation",
+    "match": "(?i)windows-x64-release\\.zip$"
+   },
+   "site": "https://www.duckstation.org",
+   "license": "CC-BY-NC-ND-4.0"
+  },
+  "pcsx2": {
+   "name": "PCSX2",
+   "exe": [
+    "pcsx2-qt.exe",
+    "pcsx2-qtx64.exe"
+   ],
+   "args": [
+    "-batch",
+    "-fullscreen",
+    "--",
+    "{rom}"
+   ],
+   "portable": "portable.ini",
+   "download": {
+    "type": "github",
+    "repo": "PCSX2/pcsx2",
+    "match": "(?i)windows-x64-Qt\\.7z$",
+    "exclude": "(?i)symbols"
+   },
+   "site": "https://pcsx2.net",
+   "license": "GPL-3.0"
+  },
+  "rpcs3": {
+   "name": "RPCS3",
+   "exe": [
+    "rpcs3.exe"
+   ],
+   "args": [
+    "--no-gui",
+    "{rom}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "RPCS3/rpcs3-binaries-win",
+    "match": "(?i)win64.*\\.7z$"
+   },
+   "site": "https://rpcs3.net",
+   "license": "GPL-2.0"
+  },
+  "native": {
+   "name": "Windows (the game runs by itself)",
+   "exe": [],
+   "args": [],
+   "note": "PC games are Windows programs: King Vegas starts the game's own .exe, no emulator needed."
+  },
+  "sharpemu": {
+   "name": "SharpEmu (early test)",
+   "exe": [
+    "SharpEmu.exe",
+    "sharpemu.exe"
+   ],
+   "args": [
+    "{rom}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "sharpemu/sharpemu",
+    "match": "(?i)win.*\\.(zip|7z)$"
+   },
+   "site": "https://sharpemu.app",
+   "license": "GPL-2.0",
+   "note": "Early test PS5 emulator: only some smaller games play. See sharpemu.app/compatibility."
+  },
+  "kytyps5": {
+   "name": "KytyPS5 (early test)",
+   "exe": [
+    "kyty_emulator.exe"
+   ],
+   "args": [
+    "--game",
+    "{path}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "KytyPS5/KytyPS5",
+    "match": "(?i)win.*\\.(zip|7z)$"
+   },
+   "site": "https://github.com/KytyPS5/KytyPS5",
+   "license": "GPL-2.0",
+   "note": "Second early test PS5 emulator, a backup for games SharpEmu can't run."
+  },
+  "shadps4": {
+   "name": "shadPS4",
+   "exe": [
+    "shadPS4.exe",
+    "shadps4.exe"
+   ],
+   "args": [
+    "-g",
+    "{rom}",
+    "-f",
+    "true"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "shadps4-emu/shadPS4",
+    "match": "(?i)win64.*\\.zip$"
+   },
+   "site": "https://shadps4.net",
+   "license": "GPL-2.0"
+  },
+  "ppsspp": {
+   "name": "PPSSPP",
+   "exe": [
+    "PPSSPPWindows64.exe",
+    "PPSSPPWindows.exe"
+   ],
+   "args": [
+    "{rom}",
+    "--fullscreen",
+    "--escape-exit"
+   ],
+   "site": "https://www.ppsspp.org/download",
+   "license": "GPL-2.0"
+  },
+  "vita3k": {
+   "name": "Vita3K",
+   "exe": [
+    "Vita3K.exe"
+   ],
+   "args": [
+    "-F",
+    "-r",
+    "{titleid}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "Vita3K/Vita3K",
+    "match": "(?i)^windows-latest\\.zip$"
+   },
+   "site": "https://vita3k.org",
+   "license": "GPL-2.0"
+  },
+  "dolphin": {
+   "name": "Dolphin",
+   "dir": "dolphin-emu",
+   "exe": [
+    "Dolphin.exe"
+   ],
+   "args": [
+    "-b",
+    "-e",
+    "{rom}"
+   ],
+   "portable": "portable.txt",
+   "site": "https://dolphin-emu.org/download/",
+   "license": "GPL-2.0"
+  },
+  "cemu": {
+   "name": "Cemu",
+   "exe": [
+    "Cemu.exe"
+   ],
+   "args": [
+    "-f",
+    "-g",
+    "{rom}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "cemu-project/Cemu",
+    "match": "(?i)windows-x64\\.zip$"
+   },
+   "site": "https://cemu.info",
+   "license": "MPL-2.0"
+  },
+  "azahar": {
+   "name": "Azahar",
+   "exe": [
+    "azahar.exe"
+   ],
+   "args": [
+    "{rom}",
+    "-f"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "azahar-emu/azahar",
+    "match": "(?i)windows-msvc\\.zip$"
+   },
+   "site": "https://azahar-emu.org",
+   "license": "GPL-2.0"
+  },
+  "melonds": {
+   "name": "melonDS",
+   "exe": [
+    "melonDS.exe"
+   ],
+   "args": [
+    "{rom}",
+    "-f"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "melonDS-emu/melonDS",
+    "match": "(?i)windows-x86_64\\.zip$"
+   },
+   "site": "https://melonds.kuribo64.net",
+   "license": "GPL-3.0"
+  },
+  "xemu": {
+   "name": "xemu",
+   "exe": [
+    "xemu.exe"
+   ],
+   "args": [
+    "-full-screen",
+    "-dvd_path",
+    "{rom}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "xemu-project/xemu",
+    "match": "(?i)^xemu-win.*release\\.zip$",
+    "exclude": "(?i)arm|aarch|debug|pdb"
+   },
+   "site": "https://xemu.app",
+   "license": "GPL-2.0"
+  },
+  "xenia-canary": {
+   "name": "Xenia Canary",
+   "exe": [
+    "xenia_canary.exe"
+   ],
+   "args": [
+    "{rom}",
+    "--fullscreen"
+   ],
+   "portable": "portable.txt",
+   "download": {
+    "type": "github",
+    "repo": "xenia-canary/xenia-canary-releases",
+    "match": "(?i)^xenia_canary_windows\\.zip$"
+   },
+   "site": "https://xenia.jp",
+   "license": "BSD-3-Clause"
+  },
+  "eden": {
+   "name": "Eden",
+   "exe": [
+    "eden.exe"
+   ],
+   "args": [
+    "-f",
+    "-g",
+    "{rom}"
+   ],
+   "site": "https://eden-emu.dev",
+   "license": "GPL-3.0",
+   "note": "Not downloaded automatically. Install it yourself into this folder if you want Switch support."
+  },
+  "ryujinx": {
+   "name": "Ryujinx",
+   "exe": [
+    "Ryujinx.exe"
+   ],
+   "args": [
+    "--fullscreen",
+    "{rom}"
+   ],
+   "license": "MIT",
+   "note": "Not downloaded automatically. Install it yourself into this folder if you want Switch support."
+  },
+  "applewin": {
+   "name": "AppleWin",
+   "exe": [
+    "AppleWin.exe",
+    "applewin.exe"
+   ],
+   "args": [
+    "-f",
+    "-d1",
+    "{rom}"
+   ],
+   "download": {
+    "type": "github",
+    "repo": "AppleWin/AppleWin",
+    "match": "(?i)^AppleWin.*\\.zip$",
+    "exclude": "(?i)pdb|symbols"
+   },
+   "site": "https://github.com/AppleWin/AppleWin",
+   "license": "GPL-2.0"
+  }
+ },
+ "systems": [
+  {
+   "id": "nes",
+   "name": "Nintendo Entertainment System",
+   "short": "NES",
+   "maker": "Nintendo",
+   "year": 1983,
+   "folders": [
+    "nes",
+    "famicom"
+   ],
+   "ext": [
+    ".nes",
+    ".unf",
+    ".unif",
+    ".zip",
+    ".7z",
+    ".fds",
+    ".wad"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fceumm"
+    },
+    {
+     "emu": "retroarch",
+     "core": "nestopia"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen"
+    }
+   ]
+  },
+  {
+   "id": "fds",
+   "name": "Famicom Disk System",
+   "short": "FDS",
+   "maker": "Nintendo",
+   "year": 1986,
+   "folders": [
+    "fds"
+   ],
+   "ext": [
+    ".fds",
+    ".zip",
+    ".7z",
+    ".nes"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fceumm"
+    },
+    {
+     "emu": "retroarch",
+     "core": "nestopia"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen"
+    }
+   ]
+  },
+  {
+   "id": "snes",
+   "name": "Super Nintendo",
+   "short": "SNES",
+   "maker": "Nintendo",
+   "year": 1990,
+   "folders": [
+    "snes",
+    "sfc",
+    "superfamicom"
+   ],
+   "ext": [
+    ".sfc",
+    ".smc",
+    ".swc",
+    ".fig",
+    ".bs",
+    ".zip",
+    ".7z",
+    ".gd3",
+    ".gd7",
+    ".dx2",
+    ".bsx",
+    ".rom",
+    ".wad",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "snes9x"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes-jg"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes_hd_beta"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mednafen_snes"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen-s"
+    },
+    {
+     "emu": "retroarch",
+     "core": "snes9x2005"
+    }
+   ]
+  },
+  {
+   "id": "n64",
+   "name": "Nintendo 64",
+   "short": "N64",
+   "maker": "Nintendo",
+   "year": 1996,
+   "folders": [
+    "n64"
+   ],
+   "ext": [
+    ".z64",
+    ".n64",
+    ".v64",
+    ".zip",
+    ".7z",
+    ".wad",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mupen64plus_next"
+    },
+    {
+     "emu": "retroarch",
+     "core": "parallel_n64"
+    }
+   ]
+  },
+  {
+   "id": "gamecube",
+   "name": "Nintendo GameCube",
+   "short": "GameCube",
+   "maker": "Nintendo",
+   "year": 2001,
+   "folders": [
+    "gamecube",
+    "gc"
+   ],
+   "ext": [
+    ".rvz",
+    ".iso",
+    ".gcm",
+    ".gcz",
+    ".ciso",
+    ".wia",
+    ".m3u",
+    ".dol",
+    ".wbfs",
+    ".wad",
+    ".zip",
+    ".7z",
+    ".squashfs",
+    ".json",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "dolphin"
+    },
+    {
+     "emu": "retroarch",
+     "core": "dolphin"
+    }
+   ]
+  },
+  {
+   "id": "wii",
+   "name": "Nintendo Wii",
+   "short": "Wii",
+   "maker": "Nintendo",
+   "year": 2006,
+   "folders": [
+    "wii"
+   ],
+   "ext": [
+    ".rvz",
+    ".iso",
+    ".wbfs",
+    ".gcz",
+    ".ciso",
+    ".wia",
+    ".wad",
+    ".dol",
+    ".zip",
+    ".7z",
+    ".squashfs",
+    ".json",
+    ".elf",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "dolphin"
+    },
+    {
+     "emu": "retroarch",
+     "core": "dolphin"
+    }
+   ]
+  },
+  {
+   "id": "wiiu",
+   "name": "Nintendo Wii U",
+   "short": "Wii U",
+   "maker": "Nintendo",
+   "year": 2012,
+   "folders": [
+    "wiiu"
+   ],
+   "ext": [
+    ".wua",
+    ".wud",
+    ".wux",
+    ".rpx"
+   ],
+   "run": [
+    {
+     "emu": "cemu"
+    }
+   ],
+   "kind": "wiiu"
+  },
+  {
+   "id": "switch",
+   "name": "Nintendo Switch",
+   "short": "Switch",
+   "maker": "Nintendo",
+   "year": 2017,
+   "folders": [
+    "switch"
+   ],
+   "ext": [
+    ".nsp",
+    ".xci",
+    ".nsz",
+    ".xcz"
+   ],
+   "run": [
+    {
+     "emu": "eden"
+    },
+    {
+     "emu": "ryujinx"
+    }
+   ]
+  },
+  {
+   "id": "gb",
+   "name": "Game Boy",
+   "short": "Game Boy",
+   "maker": "Nintendo",
+   "year": 1989,
+   "folders": [
+    "gb"
+   ],
+   "ext": [
+    ".gb",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "gambatte"
+    },
+    {
+     "emu": "retroarch",
+     "core": "sameboy"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mgba"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen-s"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes"
+    },
+    {
+     "emu": "retroarch",
+     "core": "tgbdual"
+    },
+    {
+     "emu": "retroarch",
+     "core": "DoubleCherryGB"
+    }
+   ]
+  },
+  {
+   "id": "gbc",
+   "name": "Game Boy Color",
+   "short": "GBC",
+   "maker": "Nintendo",
+   "year": 1998,
+   "folders": [
+    "gbc"
+   ],
+   "ext": [
+    ".gbc",
+    ".gb",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "gambatte"
+    },
+    {
+     "emu": "retroarch",
+     "core": "sameboy"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mgba"
+    },
+    {
+     "emu": "retroarch",
+     "core": "tgbdual"
+    },
+    {
+     "emu": "retroarch",
+     "core": "DoubleCherryGB"
+    }
+   ]
+  },
+  {
+   "id": "gba",
+   "name": "Game Boy Advance",
+   "short": "GBA",
+   "maker": "Nintendo",
+   "year": 2001,
+   "folders": [
+    "gba"
+   ],
+   "ext": [
+    ".gba",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mgba"
+    },
+    {
+     "emu": "retroarch",
+     "core": "gpsp"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mednafen_gba"
+    }
+   ]
+  },
+  {
+   "id": "nds",
+   "name": "Nintendo DS",
+   "short": "DS",
+   "maker": "Nintendo",
+   "year": 2004,
+   "folders": [
+    "nds"
+   ],
+   "ext": [
+    ".nds",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "melondsds"
+    },
+    {
+     "emu": "melonds"
+    },
+    {
+     "emu": "retroarch",
+     "core": "desmume"
+    },
+    {
+     "emu": "retroarch",
+     "core": "desmume2015"
+    },
+    {
+     "emu": "retroarch",
+     "core": "melonds"
+    },
+    {
+     "emu": "retroarch",
+     "core": "noods"
+    }
+   ]
+  },
+  {
+   "id": "3ds",
+   "name": "Nintendo 3DS",
+   "short": "3DS",
+   "maker": "Nintendo",
+   "year": 2011,
+   "folders": [
+    "3ds",
+    "n3ds"
+   ],
+   "ext": [
+    ".3ds",
+    ".cci",
+    ".cxi",
+    ".cia",
+    ".3dsx",
+    ".zcci",
+    ".zcxi",
+    ".app",
+    ".z3dsx",
+    ".zcia",
+    ".elf",
+    ".axf",
+    ".m3u",
+    ".zip",
+    ".7z",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "azahar"
+    },
+    {
+     "emu": "retroarch",
+     "core": "azahar"
+    },
+    {
+     "emu": "retroarch",
+     "core": "citra"
+    }
+   ]
+  },
+  {
+   "id": "virtualboy",
+   "name": "Virtual Boy",
+   "short": "Virtual Boy",
+   "maker": "Nintendo",
+   "year": 1995,
+   "folders": [
+    "virtualboy"
+   ],
+   "ext": [
+    ".vb",
+    ".vboy",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_vb"
+    }
+   ]
+  },
+  {
+   "id": "pokemini",
+   "name": "Pokemon Mini",
+   "short": "Pokemon Mini",
+   "maker": "Nintendo",
+   "year": 2001,
+   "folders": [
+    "pokemini"
+   ],
+   "ext": [
+    ".min",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "pokemini"
+    }
+   ]
+  },
+  {
+   "id": "sg1000",
+   "name": "Sega SG-1000",
+   "short": "SG-1000",
+   "maker": "Sega",
+   "year": 1983,
+   "folders": [
+    "sg1000"
+   ],
+   "ext": [
+    ".sg",
+    ".zip",
+    ".7z",
+    ".sms",
+    ".gg",
+    ".rom"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "gearsystem"
+    }
+   ]
+  },
+  {
+   "id": "mastersystem",
+   "name": "Sega Master System",
+   "short": "Master System",
+   "maker": "Sega",
+   "year": 1985,
+   "folders": [
+    "mastersystem",
+    "sms"
+   ],
+   "ext": [
+    ".sms",
+    ".zip",
+    ".7z",
+    ".wad"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "gearsystem"
+    },
+    {
+     "emu": "retroarch",
+     "core": "picodrive"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "megadrive",
+   "name": "Sega Genesis / Mega Drive",
+   "short": "Genesis",
+   "maker": "Sega",
+   "year": 1988,
+   "folders": [
+    "megadrive",
+    "genesis"
+   ],
+   "ext": [
+    ".md",
+    ".gen",
+    ".smd",
+    ".bin",
+    ".68k",
+    ".sgd",
+    ".zip",
+    ".7z",
+    ".sg",
+    ".wad"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "picodrive"
+    },
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx_wide"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "segacd",
+   "name": "Sega CD",
+   "short": "Sega CD",
+   "maker": "Sega",
+   "year": 1991,
+   "folders": [
+    "segacd",
+    "megacd"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".m3u",
+    ".iso",
+    ".cso",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "picodrive"
+    },
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx_wide"
+    }
+   ]
+  },
+  {
+   "id": "sega32x",
+   "name": "Sega 32X",
+   "short": "32X",
+   "maker": "Sega",
+   "year": 1994,
+   "folders": [
+    "sega32x"
+   ],
+   "ext": [
+    ".32x",
+    ".bin",
+    ".md",
+    ".smd",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "picodrive"
+    }
+   ]
+  },
+  {
+   "id": "gamegear",
+   "name": "Sega Game Gear",
+   "short": "Game Gear",
+   "maker": "Sega",
+   "year": 1990,
+   "folders": [
+    "gamegear"
+   ],
+   "ext": [
+    ".gg",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "gearsystem"
+    },
+    {
+     "emu": "retroarch",
+     "core": "picodrive"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "saturn",
+   "name": "Sega Saturn",
+   "short": "Saturn",
+   "maker": "Sega",
+   "year": 1994,
+   "folders": [
+    "saturn"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".m3u",
+    ".iso",
+    ".ccd",
+    ".mds",
+    ".zip",
+    ".toc",
+    ".cso",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_saturn"
+    },
+    {
+     "emu": "retroarch",
+     "core": "kronos"
+    },
+    {
+     "emu": "retroarch",
+     "core": "yabasanshiro"
+    },
+    {
+     "emu": "retroarch",
+     "core": "ymir"
+    }
+   ]
+  },
+  {
+   "id": "dreamcast",
+   "name": "Sega Dreamcast",
+   "short": "Dreamcast",
+   "maker": "Sega",
+   "year": 1998,
+   "folders": [
+    "dreamcast",
+    "dc"
+   ],
+   "ext": [
+    ".chd",
+    ".gdi",
+    ".cdi",
+    ".m3u",
+    ".cue",
+    ".mds",
+    ".mdf"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "flycast"
+    }
+   ]
+  },
+  {
+   "id": "psx",
+   "name": "PlayStation",
+   "short": "PS1",
+   "maker": "Sony",
+   "year": 1994,
+   "folders": [
+    "psx",
+    "ps1"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".m3u",
+    ".iso",
+    ".pbp",
+    ".ccd",
+    ".ecm",
+    ".mdf",
+    ".toc",
+    ".cbn",
+    ".zip",
+    ".7z",
+    ".cso",
+    ".squashfs",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "duckstation"
+    },
+    {
+     "emu": "retroarch",
+     "core": "swanstation"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mednafen_psx_hw"
+    },
+    {
+     "emu": "retroarch",
+     "core": "pcsx_rearmed"
+    }
+   ]
+  },
+  {
+   "id": "ps2",
+   "name": "PlayStation 2",
+   "short": "PS2",
+   "maker": "Sony",
+   "year": 2000,
+   "folders": [
+    "ps2"
+   ],
+   "ext": [
+    ".iso",
+    ".chd",
+    ".cso",
+    ".zso",
+    ".gz",
+    ".m3u",
+    ".mdf",
+    ".zip",
+    ".7z",
+    ".squashfs",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "pcsx2"
+    },
+    {
+     "emu": "retroarch",
+     "core": "pcsx2"
+    }
+   ]
+  },
+  {
+   "id": "ps3",
+   "name": "PlayStation 3",
+   "short": "PS3",
+   "maker": "Sony",
+   "year": 2006,
+   "folders": [
+    "ps3"
+   ],
+   "ext": [],
+   "run": [
+    {
+     "emu": "rpcs3"
+    }
+   ],
+   "kind": "ps3"
+  },
+  {
+   "id": "ps4",
+   "name": "PlayStation 4",
+   "short": "PS4",
+   "maker": "Sony",
+   "year": 2013,
+   "folders": [
+    "ps4"
+   ],
+   "ext": [],
+   "run": [
+    {
+     "emu": "shadps4"
+    }
+   ],
+   "kind": "ps4"
+  },
+  {
+   "id": "ps5",
+   "name": "PlayStation 5",
+   "short": "PS5",
+   "maker": "Sony",
+   "year": 2020,
+   "folders": [
+    "ps5"
+   ],
+   "ext": [],
+   "run": [
+    {
+     "emu": "sharpemu"
+    },
+    {
+     "emu": "kytyps5"
+    }
+   ],
+   "kind": "ps5"
+  },
+  {
+   "id": "psp",
+   "name": "PlayStation Portable",
+   "short": "PSP",
+   "maker": "Sony",
+   "year": 2004,
+   "folders": [
+    "psp"
+   ],
+   "ext": [
+    ".iso",
+    ".cso",
+    ".pbp",
+    ".chd",
+    ".elf",
+    ".prx",
+    ".zip",
+    ".7z",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "ppsspp"
+    },
+    {
+     "emu": "retroarch",
+     "core": "ppsspp"
+    }
+   ]
+  },
+  {
+   "id": "psvita",
+   "name": "PlayStation Vita",
+   "short": "PS Vita",
+   "maker": "Sony",
+   "year": 2011,
+   "folders": [
+    "psvita",
+    "vita"
+   ],
+   "ext": [],
+   "run": [
+    {
+     "emu": "vita3k"
+    }
+   ],
+   "kind": "vita"
+  },
+  {
+   "id": "xbox",
+   "name": "Xbox",
+   "short": "Xbox",
+   "maker": "Microsoft",
+   "year": 2001,
+   "folders": [
+    "xbox"
+   ],
+   "ext": [
+    ".iso",
+    ".xiso"
+   ],
+   "run": [
+    {
+     "emu": "xemu"
+    }
+   ]
+  },
+  {
+   "id": "xbox360",
+   "name": "Xbox 360",
+   "short": "Xbox 360",
+   "maker": "Microsoft",
+   "year": 2005,
+   "folders": [
+    "xbox360"
+   ],
+   "ext": [
+    ".iso",
+    ".xex",
+    ".zar",
+    ".god"
+   ],
+   "run": [
+    {
+     "emu": "xenia-canary"
+    }
+   ]
+  },
+  {
+   "id": "mame",
+   "name": "Arcade (MAME)",
+   "short": "MAME",
+   "maker": "Arcade",
+   "year": 1975,
+   "folders": [
+    "mame",
+    "arcade"
+   ],
+   "ext": [
+    ".zip",
+    ".7z",
+    ".decomp",
+    ".fba",
+    ".chd",
+    ".wad",
+    ".neo"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2003_plus"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2016"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2014"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2010"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2003"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2003_midway"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2000"
+    }
+   ]
+  },
+  {
+   "id": "fbneo",
+   "name": "Arcade (FinalBurn Neo)",
+   "short": "FBNeo",
+   "maker": "Arcade",
+   "year": 1975,
+   "folders": [
+    "fbneo",
+    "fba"
+   ],
+   "ext": [
+    ".zip",
+    ".7z",
+    ".decomp",
+    ".fba",
+    ".chd",
+    ".wad",
+    ".neo"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012_neogeo"
+    }
+   ]
+  },
+  {
+   "id": "neogeo",
+   "name": "Neo Geo",
+   "short": "Neo Geo",
+   "maker": "SNK",
+   "year": 1990,
+   "folders": [
+    "neogeo"
+   ],
+   "ext": [
+    ".zip",
+    ".7z",
+    ".decomp",
+    ".fba",
+    ".chd",
+    ".wad",
+    ".neo"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "geolith"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012_neogeo"
+    }
+   ]
+  },
+  {
+   "id": "neogeocd",
+   "name": "Neo Geo CD",
+   "short": "Neo Geo CD",
+   "maker": "SNK",
+   "year": 1994,
+   "folders": [
+    "neogeocd"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".m3u",
+    ".iso",
+    ".cso",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "neocd"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "ngp",
+   "name": "Neo Geo Pocket",
+   "short": "NGP",
+   "maker": "SNK",
+   "year": 1998,
+   "folders": [
+    "ngp"
+   ],
+   "ext": [
+    ".ngp",
+    ".ngc",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_ngp"
+    },
+    {
+     "emu": "retroarch",
+     "core": "race"
+    }
+   ]
+  },
+  {
+   "id": "ngpc",
+   "name": "Neo Geo Pocket Color",
+   "short": "NGPC",
+   "maker": "SNK",
+   "year": 1999,
+   "folders": [
+    "ngpc"
+   ],
+   "ext": [
+    ".ngc",
+    ".ngp",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_ngp"
+    },
+    {
+     "emu": "retroarch",
+     "core": "race"
+    }
+   ]
+  },
+  {
+   "id": "pcengine",
+   "name": "PC Engine / TurboGrafx-16",
+   "short": "TG-16",
+   "maker": "NEC",
+   "year": 1987,
+   "folders": [
+    "pcengine",
+    "tg16",
+    "turbografx16"
+   ],
+   "ext": [
+    ".pce",
+    ".sgx",
+    ".zip",
+    ".7z",
+    ".wad",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_pce"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mednafen_pce_fast"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "pcenginecd",
+   "name": "PC Engine CD / TurboGrafx-CD",
+   "short": "TG-CD",
+   "maker": "NEC",
+   "year": 1988,
+   "folders": [
+    "pcenginecd",
+    "tg-cd",
+    "turbografxcd"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".m3u",
+    ".ccd",
+    ".pce",
+    ".iso",
+    ".cso",
+    ".zip",
+    ".7z",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_pce"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mednafen_pce_fast"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "supergrafx",
+   "name": "SuperGrafx",
+   "short": "SuperGrafx",
+   "maker": "NEC",
+   "year": 1989,
+   "folders": [
+    "supergrafx"
+   ],
+   "ext": [
+    ".sgx",
+    ".pce",
+    ".zip",
+    ".7z",
+    ".fba"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_supergrafx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "geargrafx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "pcfx",
+   "name": "PC-FX",
+   "short": "PC-FX",
+   "maker": "NEC",
+   "year": 1994,
+   "folders": [
+    "pcfx"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".m3u",
+    ".ccd",
+    ".toc"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_pcfx"
+    }
+   ]
+  },
+  {
+   "id": "atari2600",
+   "name": "Atari 2600",
+   "short": "Atari 2600",
+   "maker": "Atari",
+   "year": 1977,
+   "folders": [
+    "atari2600"
+   ],
+   "ext": [
+    ".a26",
+    ".bin",
+    ".zip",
+    ".7z",
+    ".gz",
+    ".rom"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "stella"
+    },
+    {
+     "emu": "retroarch",
+     "core": "stella2014"
+    }
+   ]
+  },
+  {
+   "id": "atari5200",
+   "name": "Atari 5200",
+   "short": "Atari 5200",
+   "maker": "Atari",
+   "year": 1982,
+   "folders": [
+    "atari5200"
+   ],
+   "ext": [
+    ".a52",
+    ".bin",
+    ".zip",
+    ".7z",
+    ".rom",
+    ".xfd",
+    ".atr",
+    ".atx",
+    ".cdm",
+    ".cas",
+    ".xex"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "a5200"
+    },
+    {
+     "emu": "retroarch",
+     "core": "atari800"
+    },
+    {
+     "emu": "retroarch",
+     "core": "stella2014"
+    }
+   ]
+  },
+  {
+   "id": "atari7800",
+   "name": "Atari 7800",
+   "short": "Atari 7800",
+   "maker": "Atari",
+   "year": 1986,
+   "folders": [
+    "atari7800"
+   ],
+   "ext": [
+    ".a78",
+    ".bin",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "prosystem"
+    }
+   ]
+  },
+  {
+   "id": "lynx",
+   "name": "Atari Lynx",
+   "short": "Lynx",
+   "maker": "Atari",
+   "year": 1989,
+   "folders": [
+    "lynx",
+    "atarilynx"
+   ],
+   "ext": [
+    ".lnx",
+    ".zip",
+    ".7z",
+    ".o"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "handy"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mednafen_lynx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "holani"
+    }
+   ]
+  },
+  {
+   "id": "jaguar",
+   "name": "Atari Jaguar",
+   "short": "Jaguar",
+   "maker": "Atari",
+   "year": 1993,
+   "folders": [
+    "jaguar",
+    "atarijaguar"
+   ],
+   "ext": [
+    ".j64",
+    ".jag",
+    ".rom",
+    ".abs",
+    ".cof",
+    ".zip",
+    ".7z",
+    ".cue",
+    ".cdi",
+    ".prg",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "virtualjaguar"
+    }
+   ]
+  },
+  {
+   "id": "atarist",
+   "name": "Atari ST",
+   "short": "Atari ST",
+   "maker": "Atari",
+   "year": 1985,
+   "folders": [
+    "atarist"
+   ],
+   "ext": [
+    ".st",
+    ".stx",
+    ".msa",
+    ".dim",
+    ".ipf",
+    ".zip",
+    ".7z",
+    ".m3u",
+    ".gemdos"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "hatarib"
+    },
+    {
+     "emu": "retroarch",
+     "core": "hatari"
+    }
+   ]
+  },
+  {
+   "id": "colecovision",
+   "name": "ColecoVision",
+   "short": "ColecoVision",
+   "maker": "Coleco",
+   "year": 1982,
+   "folders": [
+    "colecovision",
+    "coleco"
+   ],
+   "ext": [
+    ".col",
+    ".rom",
+    ".zip",
+    ".7z",
+    ".ri",
+    ".mx1",
+    ".mx2",
+    ".dsk",
+    ".cas",
+    ".sg",
+    ".sc",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "gearcoleco"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bluemsx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "jollycv"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "intellivision",
+   "name": "Intellivision",
+   "short": "Intellivision",
+   "maker": "Mattel",
+   "year": 1979,
+   "folders": [
+    "intellivision"
+   ],
+   "ext": [
+    ".int",
+    ".rom",
+    ".bin",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "freeintv"
+    }
+   ]
+  },
+  {
+   "id": "vectrex",
+   "name": "Vectrex",
+   "short": "Vectrex",
+   "maker": "GCE",
+   "year": 1982,
+   "folders": [
+    "vectrex"
+   ],
+   "ext": [
+    ".vec",
+    ".bin",
+    ".zip",
+    ".7z",
+    ".gam"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vecx"
+    }
+   ]
+  },
+  {
+   "id": "odyssey2",
+   "name": "Magnavox Odyssey 2",
+   "short": "Odyssey 2",
+   "maker": "Magnavox",
+   "year": 1978,
+   "folders": [
+    "odyssey2",
+    "o2em"
+   ],
+   "ext": [
+    ".bin",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "o2em"
+    }
+   ]
+  },
+  {
+   "id": "channelf",
+   "name": "Fairchild Channel F",
+   "short": "Channel F",
+   "maker": "Fairchild",
+   "year": 1976,
+   "folders": [
+    "channelf"
+   ],
+   "ext": [
+    ".bin",
+    ".chf",
+    ".zip",
+    ".7z",
+    ".rom"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "freechaf"
+    }
+   ]
+  },
+  {
+   "id": "3do",
+   "name": "3DO",
+   "short": "3DO",
+   "maker": "Panasonic",
+   "year": 1993,
+   "folders": [
+    "3do"
+   ],
+   "ext": [
+    ".chd",
+    ".cue",
+    ".iso"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "opera"
+    }
+   ]
+  },
+  {
+   "id": "wswan",
+   "name": "WonderSwan",
+   "short": "WonderSwan",
+   "maker": "Bandai",
+   "year": 1999,
+   "folders": [
+    "wswan",
+    "wonderswan"
+   ],
+   "ext": [
+    ".ws",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_wswan"
+    }
+   ]
+  },
+  {
+   "id": "wswanc",
+   "name": "WonderSwan Color",
+   "short": "WonderSwan Color",
+   "maker": "Bandai",
+   "year": 2000,
+   "folders": [
+    "wswanc",
+    "wonderswancolor"
+   ],
+   "ext": [
+    ".wsc",
+    ".ws",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mednafen_wswan"
+    }
+   ]
+  },
+  {
+   "id": "supervision",
+   "name": "Watara Supervision",
+   "short": "Supervision",
+   "maker": "Watara",
+   "year": 1992,
+   "folders": [
+    "supervision"
+   ],
+   "ext": [
+    ".sv",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "potator"
+    }
+   ]
+  },
+  {
+   "id": "windows",
+   "name": "PC Games",
+   "short": "PC Games",
+   "maker": "PC",
+   "year": 1995,
+   "folders": [
+    "windows",
+    "pcgames"
+   ],
+   "ext": [
+    ".exe",
+    ".lnk",
+    ".url"
+   ],
+   "run": [
+    {
+     "emu": "native"
+    }
+   ],
+   "kind": "windows"
+  },
+  {
+   "id": "dos",
+   "name": "MS-DOS",
+   "short": "DOS",
+   "maker": "PC",
+   "year": 1981,
+   "folders": [
+    "dos",
+    "pc"
+   ],
+   "ext": [
+    ".zip",
+    ".dosz",
+    ".exe",
+    ".bat",
+    ".com",
+    ".conf",
+    ".m3u",
+    ".dosbox",
+    ".pc",
+    ".dos",
+    ".m3u8",
+    ".cmd"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "dosbox_pure"
+    }
+   ]
+  },
+  {
+   "id": "scummvm",
+   "name": "ScummVM",
+   "short": "ScummVM",
+   "maker": "PC",
+   "year": 1987,
+   "folders": [
+    "scummvm"
+   ],
+   "ext": [
+    ".scummvm",
+    ".svm",
+    ".7z",
+    ".zip",
+    ".rar",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "scummvm"
+    }
+   ]
+  },
+  {
+   "id": "c64",
+   "name": "Commodore 64",
+   "short": "C64",
+   "maker": "Commodore",
+   "year": 1982,
+   "folders": [
+    "c64"
+   ],
+   "ext": [
+    ".d64",
+    ".t64",
+    ".tap",
+    ".prg",
+    ".crt",
+    ".g64",
+    ".m3u",
+    ".zip",
+    ".7z",
+    ".d71",
+    ".d81",
+    ".nib"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vice_x64sc"
+    },
+    {
+     "emu": "retroarch",
+     "core": "vice_x64"
+    },
+    {
+     "emu": "retroarch",
+     "core": "frodo"
+    }
+   ]
+  },
+  {
+   "id": "amiga500",
+   "name": "Commodore Amiga",
+   "short": "Amiga",
+   "maker": "Commodore",
+   "year": 1985,
+   "folders": [
+    "amiga500",
+    "amiga",
+    "amiga1200"
+   ],
+   "ext": [
+    ".adf",
+    ".ipf",
+    ".lha",
+    ".hdf",
+    ".uae",
+    ".m3u",
+    ".zip",
+    ".7z",
+    ".dms",
+    ".adz",
+    ".rp9",
+    ".ags"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "puae"
+    }
+   ]
+  },
+  {
+   "id": "msx",
+   "name": "MSX",
+   "short": "MSX",
+   "maker": "Microsoft / ASCII",
+   "year": 1983,
+   "folders": [
+    "msx",
+    "msx1",
+    "msx2"
+   ],
+   "ext": [
+    ".rom",
+    ".mx1",
+    ".mx2",
+    ".dsk",
+    ".cas",
+    ".zip",
+    ".7z",
+    ".ri",
+    ".col",
+    ".wav",
+    ".ogv",
+    ".sg",
+    ".sc",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bluemsx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "zxspectrum",
+   "name": "ZX Spectrum",
+   "short": "ZX Spectrum",
+   "maker": "Sinclair",
+   "year": 1982,
+   "folders": [
+    "zxspectrum"
+   ],
+   "ext": [
+    ".tzx",
+    ".tap",
+    ".z80",
+    ".sna",
+    ".szx",
+    ".dsk",
+    ".zip",
+    ".7z",
+    ".rzx",
+    ".scl",
+    ".trd"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fuse"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "amstradcpc",
+   "name": "Amstrad CPC",
+   "short": "Amstrad CPC",
+   "maker": "Amstrad",
+   "year": 1984,
+   "folders": [
+    "amstradcpc"
+   ],
+   "ext": [
+    ".dsk",
+    ".sna",
+    ".cdt",
+    ".cpr",
+    ".zip",
+    ".7z",
+    ".kcr",
+    ".tap",
+    ".voc",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "cap32"
+    },
+    {
+     "emu": "retroarch",
+     "core": "crocods"
+    }
+   ]
+  },
+  {
+   "id": "apple2",
+   "name": "Apple II",
+   "short": "Apple II",
+   "maker": "Apple",
+   "year": 1977,
+   "folders": [
+    "apple2"
+   ],
+   "ext": [
+    ".dsk",
+    ".do",
+    ".po",
+    ".nib",
+    ".woz",
+    ".2mg",
+    ".m3u",
+    ".hdv",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "applewin"
+    }
+   ]
+  },
+  {
+   "id": "x68000",
+   "name": "Sharp X68000",
+   "short": "X68000",
+   "maker": "Sharp",
+   "year": 1987,
+   "folders": [
+    "x68000"
+   ],
+   "ext": [
+    ".dim",
+    ".hdf",
+    ".xdf",
+    ".d88",
+    ".m3u",
+    ".zip",
+    ".7z",
+    ".88d",
+    ".hdm",
+    ".dup",
+    ".2hd",
+    ".cmd"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "px68k"
+    }
+   ]
+  },
+  {
+   "id": "pc98",
+   "name": "NEC PC-98",
+   "short": "PC-98",
+   "maker": "NEC",
+   "year": 1982,
+   "folders": [
+    "pc98"
+   ],
+   "ext": [
+    ".d88",
+    ".fdi",
+    ".hdi",
+    ".fdd",
+    ".hdm",
+    ".m3u",
+    ".zip",
+    ".7z",
+    ".d98",
+    ".98d",
+    ".2hd",
+    ".tfd",
+    ".88d",
+    ".xdf",
+    ".dup",
+    ".cmd",
+    ".thd",
+    ".nhd",
+    ".hdd",
+    ".hdn",
+    ".cue"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "np2kai"
+    },
+    {
+     "emu": "retroarch",
+     "core": "nekop2"
+    }
+   ]
+  },
+  {
+   "id": "pico8",
+   "name": "PICO-8",
+   "short": "PICO-8",
+   "maker": "Lexaloffle",
+   "year": 2015,
+   "folders": [
+    "pico8"
+   ],
+   "ext": [
+    ".p8",
+    ".png",
+    ".exe"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "retro8"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fake08"
+    }
+   ]
+  },
+  {
+   "id": "tic80",
+   "name": "TIC-80",
+   "short": "TIC-80",
+   "maker": "Nesbox",
+   "year": 2017,
+   "folders": [
+    "tic80"
+   ],
+   "ext": [
+    ".tic"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "tic80"
+    }
+   ]
+  },
+  {
+   "id": "j2me",
+   "name": "Java 2 MicroEdition",
+   "short": "Java 2 MicroEdition",
+   "maker": "Sun",
+   "year": 2001,
+   "folders": [
+    "j2me"
+   ],
+   "ext": [
+    ".jar"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "freej2me"
+    }
+   ]
+  },
+  {
+   "id": "hbmame",
+   "name": "MAME Homebrew",
+   "short": "MAME Homebrew",
+   "maker": "Arcade",
+   "year": 0,
+   "folders": [
+    "hbmame"
+   ],
+   "ext": [
+    ".zip",
+    ".hb"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    }
+   ]
+  },
+  {
+   "id": "cave",
+   "name": "CAVE",
+   "short": "CAVE",
+   "maker": "CAVE",
+   "year": 1995,
+   "folders": [
+    "cave"
+   ],
+   "ext": [
+    ".fba",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2003_plus"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2016"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    }
+   ]
+  },
+  {
+   "id": "cps1",
+   "name": "CPS-I",
+   "short": "CPS-I",
+   "maker": "Capcom",
+   "year": 1988,
+   "folders": [
+    "cps1"
+   ],
+   "ext": [
+    ".fba",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012_cps1"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012"
+    }
+   ]
+  },
+  {
+   "id": "cps2",
+   "name": "CPS-II",
+   "short": "CPS-II",
+   "maker": "Capcom",
+   "year": 1993,
+   "folders": [
+    "cps2"
+   ],
+   "ext": [
+    ".fba",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012_cps2"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012"
+    }
+   ]
+  },
+  {
+   "id": "cps3",
+   "name": "CPS-III",
+   "short": "CPS-III",
+   "maker": "Capcom",
+   "year": 1996,
+   "folders": [
+    "cps3"
+   ],
+   "ext": [
+    ".fba",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012_cps3"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbalpha2012"
+    }
+   ]
+  },
+  {
+   "id": "dice",
+   "name": "DICE",
+   "short": "DICE",
+   "maker": "Arcade",
+   "year": 1972,
+   "folders": [
+    "dice"
+   ],
+   "ext": [
+    ".zip",
+    ".dmy"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "dice"
+    }
+   ]
+  },
+  {
+   "id": "model2",
+   "name": "Model 2",
+   "short": "Model 2",
+   "maker": "Sega",
+   "year": 1994,
+   "folders": [
+    "model2"
+   ],
+   "ext": [
+    ".zip",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    }
+   ]
+  },
+  {
+   "id": "model3",
+   "name": "Model 3",
+   "short": "Model 3",
+   "maker": "Sega",
+   "year": 1996,
+   "folders": [
+    "model3"
+   ],
+   "ext": [
+    ".zip",
+    ".decomp"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "supermodel"
+    }
+   ]
+  },
+  {
+   "id": "atomiswave",
+   "name": "Atomiswave",
+   "short": "Atomiswave",
+   "maker": "Sammy",
+   "year": 2003,
+   "folders": [
+    "atomiswave"
+   ],
+   "ext": [
+    ".bin",
+    ".lst",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "flycast"
+    }
+   ]
+  },
+  {
+   "id": "naomi",
+   "name": "Naomi",
+   "short": "Naomi",
+   "maker": "Sega",
+   "year": 1999,
+   "folders": [
+    "naomi"
+   ],
+   "ext": [
+    ".bin",
+    ".dat",
+    ".lst",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "flycast"
+    }
+   ]
+  },
+  {
+   "id": "naomi2",
+   "name": "Naomi 2",
+   "short": "Naomi 2",
+   "maker": "Sega",
+   "year": 2001,
+   "folders": [
+    "naomi2"
+   ],
+   "ext": [
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "flycast"
+    }
+   ]
+  },
+  {
+   "id": "gaelco",
+   "name": "Gaelco PowerVR",
+   "short": "PowerVR",
+   "maker": "Gaelco",
+   "year": 0,
+   "folders": [
+    "gaelco"
+   ],
+   "ext": [
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2016"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2014"
+    }
+   ]
+  },
+  {
+   "id": "multivision",
+   "name": "Multivision",
+   "short": "Multivision",
+   "maker": "Othello",
+   "year": 1983,
+   "folders": [
+    "multivision"
+   ],
+   "ext": [
+    ".sms",
+    ".gg",
+    ".sg",
+    ".bin",
+    ".rom",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "gearsystem"
+    }
+   ]
+  },
+  {
+   "id": "megadrive-msu",
+   "name": "MD-MSU",
+   "short": "MD-MSU",
+   "maker": "Sega",
+   "year": 2019,
+   "folders": [
+    "megadrive-msu"
+   ],
+   "ext": [
+    ".68k",
+    ".sgd",
+    ".smd",
+    ".bin",
+    ".cue",
+    ".gen",
+    ".md",
+    ".sg",
+    ".wad",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx_wide"
+    },
+    {
+     "emu": "retroarch",
+     "core": "genesis_plus_gx_expanded"
+    }
+   ]
+  },
+  {
+   "id": "segastv",
+   "name": "ST-V",
+   "short": "ST-V",
+   "maker": "Sega",
+   "year": 1994,
+   "folders": [
+    "segastv"
+   ],
+   "ext": [
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "kronos"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2016"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2014"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2010"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2003_plus"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2003"
+    }
+   ]
+  },
+  {
+   "id": "snes-msu1",
+   "name": "Super NES MSU-1",
+   "short": "Super NES MSU-1",
+   "maker": "Nintendo",
+   "year": 2012,
+   "folders": [
+    "snes-msu1"
+   ],
+   "ext": [
+    ".smc",
+    ".sfc",
+    ".squashfs",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "snes9x"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen-s"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes_hd_beta"
+    }
+   ]
+  },
+  {
+   "id": "sgb-msu1",
+   "name": "GameBoy MSU",
+   "short": "GameBoy MSU",
+   "maker": "Nintendo",
+   "year": 2012,
+   "folders": [
+    "sgb-msu1"
+   ],
+   "ext": [
+    ".gb",
+    ".gbc",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bsnes"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes_hd_beta"
+    }
+   ]
+  },
+  {
+   "id": "satellaview",
+   "name": "Satellaview",
+   "short": "Satellaview",
+   "maker": "Nintendo",
+   "year": 1995,
+   "folders": [
+    "satellaview"
+   ],
+   "ext": [
+    ".st",
+    ".fig",
+    ".bs",
+    ".smc",
+    ".sfc",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "snes9x"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen-s"
+    }
+   ]
+  },
+  {
+   "id": "sufami",
+   "name": "SuFami Turbo",
+   "short": "SuFami Turbo",
+   "maker": "Bandai",
+   "year": 1996,
+   "folders": [
+    "sufami"
+   ],
+   "ext": [
+    ".st",
+    ".fig",
+    ".bs",
+    ".smc",
+    ".sfc",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "snes9x"
+    },
+    {
+     "emu": "retroarch",
+     "core": "bsnes"
+    }
+   ]
+  },
+  {
+   "id": "n64dd",
+   "name": "Nintendo 64 Disk Drive",
+   "short": "64 Disk Drive",
+   "maker": "Nintendo",
+   "year": 1999,
+   "folders": [
+    "n64dd"
+   ],
+   "ext": [
+    ".v64",
+    ".z64",
+    ".n64",
+    ".wad",
+    ".zip",
+    ".7z",
+    ".ndd"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mupen64plus_next"
+    },
+    {
+     "emu": "retroarch",
+     "core": "parallel_n64"
+    }
+   ]
+  },
+  {
+   "id": "amiga4000",
+   "name": "Amiga 4000",
+   "short": "Amiga 4000",
+   "maker": "Commodore",
+   "year": 1994,
+   "folders": [
+    "amiga4000"
+   ],
+   "ext": [
+    ".adf",
+    ".uae",
+    ".ipf",
+    ".dms",
+    ".adz",
+    ".lha",
+    ".rp9",
+    ".hdf",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "puae"
+    }
+   ]
+  },
+  {
+   "id": "amigacd32",
+   "name": "Amiga CD32",
+   "short": "Amiga CD32",
+   "maker": "Commodore",
+   "year": 1994,
+   "folders": [
+    "amigacd32"
+   ],
+   "ext": [
+    ".iso",
+    ".cso",
+    ".cue",
+    ".zip",
+    ".7z",
+    ".lha",
+    ".rp9",
+    ".chd",
+    ".ccd",
+    ".nrg",
+    ".mds"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "puae"
+    }
+   ]
+  },
+  {
+   "id": "amigacdtv",
+   "name": "Amiga CDTV",
+   "short": "Amiga CDTV",
+   "maker": "Commodore",
+   "year": 1994,
+   "folders": [
+    "amigacdtv"
+   ],
+   "ext": [
+    ".cue",
+    ".iso",
+    ".cso",
+    ".rp9",
+    ".ccd",
+    ".nrg",
+    ".mds",
+    ".chd",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "puae"
+    }
+   ]
+  },
+  {
+   "id": "gx4000",
+   "name": "Amstrad GX4000",
+   "short": "GX4000",
+   "maker": "Amstrad",
+   "year": 1991,
+   "folders": [
+    "gx4000"
+   ],
+   "ext": [
+    ".dsk",
+    ".m3u",
+    ".cpr",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "cap32"
+    }
+   ]
+  },
+  {
+   "id": "atari800",
+   "name": "Atari 800",
+   "short": "800",
+   "maker": "Atari",
+   "year": 1979,
+   "folders": [
+    "atari800"
+   ],
+   "ext": [
+    ".rom",
+    ".xfd",
+    ".atr",
+    ".atx",
+    ".cdm",
+    ".cas",
+    ".bin",
+    ".a52",
+    ".xex",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "atari800"
+    }
+   ]
+  },
+  {
+   "id": "jaguarcd",
+   "name": "Jaguar CD",
+   "short": "Jaguar CD",
+   "maker": "Atari",
+   "year": 1993,
+   "folders": [
+    "jaguarcd"
+   ],
+   "ext": [
+    ".cue",
+    ".cdi",
+    ".bigpimg",
+    ".zip",
+    ".7z",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "virtualjaguar"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "name": "Commodore 16",
+   "short": "Commodore 16",
+   "maker": "Commodore",
+   "year": 1984,
+   "folders": [
+    "c16"
+   ],
+   "ext": [
+    ".d64",
+    ".prg",
+    ".tap",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vice_xplus4"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "name": "VIC-20",
+   "short": "VIC-20",
+   "maker": "Commodore",
+   "year": 1980,
+   "folders": [
+    "c20"
+   ],
+   "ext": [
+    ".nib",
+    ".a0",
+    ".b0",
+    ".crt",
+    ".d64",
+    ".d81",
+    ".prg",
+    ".tap",
+    ".t64",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vice_xvic"
+    }
+   ]
+  },
+  {
+   "id": "cplus4",
+   "name": "Commodore Plus4",
+   "short": "Plus4",
+   "maker": "Commodore",
+   "year": 1984,
+   "folders": [
+    "cplus4"
+   ],
+   "ext": [
+    ".d64",
+    ".prg",
+    ".tap",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vice_xplus4"
+    }
+   ]
+  },
+  {
+   "id": "pet",
+   "name": "Commodore PET",
+   "short": "PET",
+   "maker": "Commodore",
+   "year": 1977,
+   "folders": [
+    "pet"
+   ],
+   "ext": [
+    ".a0",
+    ".b0",
+    ".crt",
+    ".d64",
+    ".d81",
+    ".prg",
+    ".tap",
+    ".t64",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vice_xpet"
+    }
+   ]
+  },
+  {
+   "id": "c128",
+   "name": "Commodore 128",
+   "short": "128",
+   "maker": "Commodore",
+   "year": 1985,
+   "folders": [
+    "c128"
+   ],
+   "ext": [
+    ".d64",
+    ".d81",
+    ".prg",
+    ".lnx",
+    ".tap",
+    ".m3u",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vice_x128"
+    }
+   ]
+  },
+  {
+   "id": "enterprise",
+   "name": "Enterprise",
+   "short": "Enterprise",
+   "maker": "Enterprise Computers",
+   "year": 1985,
+   "folders": [
+    "enterprise"
+   ],
+   "ext": [
+    ".zip",
+    ".bas",
+    ".com",
+    ".img",
+    ".dsk",
+    ".dtf",
+    ".tap"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "ep128emu_core"
+    }
+   ]
+  },
+  {
+   "id": "msx2+",
+   "name": "MSX2+",
+   "short": "MSX2+",
+   "maker": "Microsoft",
+   "year": 1988,
+   "folders": [
+    "msx2+"
+   ],
+   "ext": [
+    ".zip",
+    ".7z",
+    ".rom",
+    ".ri",
+    ".mx1",
+    ".mx2",
+    ".col",
+    ".dsk",
+    ".cas",
+    ".wav",
+    ".ogv",
+    ".sg",
+    ".sc",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bluemsx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "msxturbor",
+   "name": "MSX turbo R",
+   "short": "MSX turbo R",
+   "maker": "Microsoft",
+   "year": 1990,
+   "folders": [
+    "msxturbor"
+   ],
+   "ext": [
+    ".zip",
+    ".7z",
+    ".rom",
+    ".ri",
+    ".mx1",
+    ".mx2",
+    ".col",
+    ".dsk",
+    ".cas",
+    ".wav",
+    ".ogv",
+    ".sg",
+    ".sc",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bluemsx"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "spectravideo",
+   "name": "Spectravideo SV-318",
+   "short": "SV-318",
+   "maker": "Spectravideo",
+   "year": 1988,
+   "folders": [
+    "spectravideo"
+   ],
+   "ext": [
+    ".cas",
+    ".bin",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bluemsx"
+    }
+   ]
+  },
+  {
+   "id": "pc88",
+   "name": "PC-8800",
+   "short": "PC-8800",
+   "maker": "NEC",
+   "year": 1981,
+   "folders": [
+    "pc88"
+   ],
+   "ext": [
+    ".d88",
+    ".u88",
+    ".m3u"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "quasi88"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Sharp X1",
+   "short": "Sharp X1",
+   "maker": "Sharp",
+   "year": 1982,
+   "folders": [
+    "x1"
+   ],
+   "ext": [
+    ".dx1",
+    ".zip",
+    ".2d",
+    ".2hd",
+    ".tfd",
+    ".d88",
+    ".88d",
+    ".hdm",
+    ".xdf",
+    ".dup",
+    ".cmd",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "x1"
+    }
+   ]
+  },
+  {
+   "id": "thomson",
+   "name": "Thomson - MO/TO",
+   "short": "- MO/TO",
+   "maker": "Thomson",
+   "year": 1984,
+   "folders": [
+    "thomson"
+   ],
+   "ext": [
+    ".zip",
+    ".7z",
+    ".fd",
+    ".sap",
+    ".k7",
+    ".rom",
+    ".m7",
+    ".m5"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "theodore"
+    }
+   ]
+  },
+  {
+   "id": "p2000t",
+   "name": "P2000T",
+   "short": "P2000T",
+   "maker": "Philips",
+   "year": 1980,
+   "folders": [
+    "p2000t"
+   ],
+   "ext": [
+    ".cas",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "m2000"
+    }
+   ]
+  },
+  {
+   "id": "zx81",
+   "name": "ZX 81",
+   "short": "ZX 81",
+   "maker": "Sinclair",
+   "year": 1981,
+   "folders": [
+    "zx81"
+   ],
+   "ext": [
+    ".tzx",
+    ".tap",
+    ".z80",
+    ".rzx",
+    ".scl",
+    ".trd",
+    ".zip",
+    ".7z",
+    ".p"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "81"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fuse"
+    },
+    {
+     "emu": "retroarch",
+     "core": "fbneo"
+    }
+   ]
+  },
+  {
+   "id": "gw",
+   "name": "Game and Watch",
+   "short": "Game and Watch",
+   "maker": "Nintendo",
+   "year": 1980,
+   "folders": [
+    "gw"
+   ],
+   "ext": [
+    ".mgw",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "gw"
+    }
+   ]
+  },
+  {
+   "id": "gb2players",
+   "name": "Game Boy 2 Players",
+   "short": "Game Boy 2 Players",
+   "maker": "Nintendo",
+   "year": 1989,
+   "folders": [
+    "gb2players"
+   ],
+   "ext": [
+    ".gb",
+    ".zip",
+    ".m3u",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "tgbdual"
+    },
+    {
+     "emu": "retroarch",
+     "core": "sameboy"
+    },
+    {
+     "emu": "retroarch",
+     "core": "DoubleCherryGB"
+    }
+   ]
+  },
+  {
+   "id": "gbc2players",
+   "name": "Game Boy Color 2 Players",
+   "short": "Game Boy Color 2 Pl\u2026",
+   "maker": "Nintendo",
+   "year": 1998,
+   "folders": [
+    "gbc2players"
+   ],
+   "ext": [
+    ".gbc",
+    ".zip",
+    ".m3u",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "tgbdual"
+    },
+    {
+     "emu": "retroarch",
+     "core": "sameboy"
+    },
+    {
+     "emu": "retroarch",
+     "core": "DoubleCherryGB"
+    }
+   ]
+  },
+  {
+   "id": "karaoke",
+   "name": "Karaoke",
+   "short": "Karaoke",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "karaoke"
+   ],
+   "ext": [
+    ".cdg"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "pocketcdg"
+    }
+   ]
+  },
+  {
+   "id": "lutro",
+   "name": "Lutro Lua Framework",
+   "short": "Lutro Lua Framework",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "lutro"
+   ],
+   "ext": [
+    ".love",
+    ".lua",
+    ".lutro",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "lutro"
+    }
+   ]
+  },
+  {
+   "id": "easyrpg",
+   "name": "EasyRPG - RPG Maker 2000/2003 player",
+   "short": "EASYRPG",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "easyrpg"
+   ],
+   "ext": [
+    ".easyrpg",
+    ".lbd",
+    ".7z",
+    ".zip",
+    ".rar",
+    ".squashfs"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "easyrpg"
+    }
+   ]
+  },
+  {
+   "id": "ecwolf",
+   "name": "ECWolf",
+   "short": "ECWolf",
+   "maker": "Ports",
+   "year": 2013,
+   "folders": [
+    "ecwolf"
+   ],
+   "ext": [
+    ".pk3",
+    ".exe"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "ecwolf"
+    }
+   ]
+  },
+  {
+   "id": "prboom",
+   "name": "PrBoom",
+   "short": "PrBoom",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "prboom"
+   ],
+   "ext": [
+    ".wad",
+    ".iwad",
+    ".pwad"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "prboom"
+    }
+   ]
+  },
+  {
+   "id": "doom3",
+   "name": "Doom 3",
+   "short": "Doom 3",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "doom3"
+   ],
+   "ext": [
+    ".boom3",
+    ".game"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "boom3"
+    },
+    {
+     "emu": "retroarch",
+     "core": "boom3_xp"
+    }
+   ]
+  },
+  {
+   "id": "quake",
+   "name": "Quake",
+   "short": "Quake",
+   "maker": "Ports",
+   "year": 1996,
+   "folders": [
+    "quake"
+   ],
+   "ext": [
+    ".pak",
+    ".quake"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "tyrquake"
+    }
+   ]
+  },
+  {
+   "id": "quake2",
+   "name": "Quake II",
+   "short": "Quake II",
+   "maker": "Ports",
+   "year": 1997,
+   "folders": [
+    "quake2"
+   ],
+   "ext": [
+    ".pak",
+    ".quake2"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vitaquake2"
+    },
+    {
+     "emu": "retroarch",
+     "core": "vitaquake2-rogue"
+    },
+    {
+     "emu": "retroarch",
+     "core": "vitaquake2-xatrix"
+    },
+    {
+     "emu": "retroarch",
+     "core": "vitaquake2-zaero"
+    }
+   ]
+  },
+  {
+   "id": "cavestory",
+   "name": "Cavestory",
+   "short": "Cavestory",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "cavestory"
+   ],
+   "ext": [
+    ".libretro",
+    ".exe"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "nxengine"
+    },
+    {
+     "emu": "retroarch",
+     "core": "doukutsu_rs"
+    }
+   ]
+  },
+  {
+   "id": "zinc",
+   "name": "Zinc",
+   "short": "Zinc",
+   "maker": "Arcade",
+   "year": 0,
+   "folders": [
+    "zinc"
+   ],
+   "ext": [
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    }
+   ]
+  },
+  {
+   "id": "wasm4",
+   "name": "WASM-4",
+   "short": "WASM-4",
+   "maker": "Fantasy Console",
+   "year": 2021,
+   "folders": [
+    "wasm4"
+   ],
+   "ext": [
+    ".wasm",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "wasm4"
+    }
+   ]
+  },
+  {
+   "id": "megaduck",
+   "name": "Mega Duck",
+   "short": "Mega Duck",
+   "maker": "Creatonic",
+   "year": 1993,
+   "folders": [
+    "megaduck"
+   ],
+   "ext": [
+    ".bin",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "sameduck"
+    }
+   ]
+  },
+  {
+   "id": "arduboy",
+   "name": "Arduboy",
+   "short": "Arduboy",
+   "maker": "Kevin Bates",
+   "year": 2015,
+   "folders": [
+    "arduboy"
+   ],
+   "ext": [
+    ".hex",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "arduous"
+    },
+    {
+     "emu": "retroarch",
+     "core": "ardens"
+    }
+   ]
+  },
+  {
+   "id": "uzebox",
+   "name": "Uzebox",
+   "short": "Uzebox",
+   "maker": "Atmel",
+   "year": 2008,
+   "folders": [
+    "uzebox"
+   ],
+   "ext": [
+    ".uze"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "uzem"
+    }
+   ]
+  },
+  {
+   "id": "lowresnx",
+   "name": "Lowres NX",
+   "short": "Lowres NX",
+   "maker": "Fantasy Console",
+   "year": 2018,
+   "folders": [
+    "lowresnx"
+   ],
+   "ext": [
+    ".nx"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "lowresnx"
+    }
+   ]
+  },
+  {
+   "id": "vircon32",
+   "name": "Vircon32",
+   "short": "Vircon32",
+   "maker": "Fantasy Console",
+   "year": 2022,
+   "folders": [
+    "vircon32"
+   ],
+   "ext": [
+    ".v32",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "vircon32"
+    }
+   ]
+  },
+  {
+   "id": "bk",
+   "name": "Elektronika BK",
+   "short": "Elektronika BK",
+   "maker": "Elektronika",
+   "year": 1985,
+   "folders": [
+    "bk"
+   ],
+   "ext": [
+    ".bin",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bk"
+    }
+   ]
+  },
+  {
+   "id": "crvision",
+   "name": "CreatiVision",
+   "short": "CreatiVision",
+   "maker": "VTech",
+   "year": 1982,
+   "folders": [
+    "crvision"
+   ],
+   "ext": [
+    ".bin",
+    ".rom",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "jollycv"
+    }
+   ]
+  },
+  {
+   "id": "cassettevision",
+   "name": "Cassette Vision",
+   "short": "Cassette Vision",
+   "maker": "Epoch Co",
+   "year": 1981,
+   "folders": [
+    "cassettevision"
+   ],
+   "ext": [
+    ".bin777",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "pd777"
+    }
+   ]
+  },
+  {
+   "id": "scv",
+   "name": "Super Cassette Vision",
+   "short": "SCV",
+   "maker": "Epoch Co",
+   "year": 1984,
+   "folders": [
+    "scv"
+   ],
+   "ext": [
+    ".bin",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "emuscv"
+    }
+   ]
+  },
+  {
+   "id": "bbcmicro",
+   "name": "BBC Micro",
+   "short": "BBC Micro",
+   "maker": "Acorn",
+   "year": 1981,
+   "folders": [
+    "bbcmicro"
+   ],
+   "ext": [
+    ".ssd",
+    ".dsd",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "b2"
+    }
+   ]
+  },
+  {
+   "id": "arcadia",
+   "name": "Arcadia 2001",
+   "short": "Arcadia 2001",
+   "maker": "Emerson",
+   "year": 1982,
+   "folders": [
+    "arcadia"
+   ],
+   "ext": [
+    ".bin",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "amiarcadia"
+    }
+   ]
+  },
+  {
+   "id": "lcdgames",
+   "name": "LCD Games",
+   "short": "LCD Games",
+   "maker": "Various",
+   "year": 1979,
+   "folders": [
+    "lcdgames"
+   ],
+   "ext": [
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "gw"
+    }
+   ]
+  },
+  {
+   "id": "vc4000",
+   "name": "VC4000",
+   "short": "VC4000",
+   "maker": "Interton",
+   "year": 1977,
+   "folders": [
+    "vc4000"
+   ],
+   "ext": [
+    ".bin",
+    ".zip"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "amiarcadia"
+    }
+   ]
+  },
+  {
+   "id": "sgb",
+   "name": "Super Game Boy",
+   "short": "Super Game Boy",
+   "maker": "Nintendo",
+   "year": 1994,
+   "folders": [
+    "sgb"
+   ],
+   "ext": [
+    ".gb",
+    ".gbc",
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mgba"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mesen-s"
+    }
+   ]
+  },
+  {
+   "id": "neogeo64",
+   "name": "Hyper Neo Geo 64",
+   "short": "Hyper Neo Geo 64",
+   "maker": "SNK",
+   "year": 1997,
+   "folders": [
+    "neogeo64"
+   ],
+   "ext": [
+    ".zip",
+    ".7z"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "mame"
+    },
+    {
+     "emu": "retroarch",
+     "core": "mame2016"
+    }
+   ]
+  },
+  {
+   "id": "bennugd",
+   "name": "BennuGD",
+   "short": "BennuGD",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "bennugd"
+   ],
+   "ext": [
+    ".dat",
+    ".dcb"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "bennugd"
+    }
+   ]
+  },
+  {
+   "id": "cannonball",
+   "name": "Cannonball",
+   "short": "Cannonball",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "cannonball"
+   ],
+   "ext": [
+    ".game"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "cannonball"
+    }
+   ]
+  },
+  {
+   "id": "openlara",
+   "name": "OpenLara",
+   "short": "OpenLara",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "openlara"
+   ],
+   "ext": [
+    ".croft"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "openlara"
+    }
+   ]
+  },
+  {
+   "id": "dinothawr",
+   "name": "Dinothawr",
+   "short": "Dinothawr",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "dinothawr"
+   ],
+   "ext": [
+    ".game"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "dinothawr"
+    }
+   ]
+  },
+  {
+   "id": "superbroswar",
+   "name": "Super Mario War",
+   "short": "Super Mario War",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "superbroswar"
+   ],
+   "ext": [
+    ".sbw"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "superbroswar"
+    }
+   ]
+  },
+  {
+   "id": "reminiscence",
+   "name": "REminiscence",
+   "short": "REminiscence",
+   "maker": "Ports",
+   "year": 0,
+   "folders": [
+    "reminiscence"
+   ],
+   "ext": [
+    ".rem"
+   ],
+   "run": [
+    {
+     "emu": "retroarch",
+     "core": "reminiscence"
+    }
+   ]
+  }
+ ],
+ "coreUrl": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/{core}_libretro.dll.zip"
+}

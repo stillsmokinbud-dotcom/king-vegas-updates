@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>King Vegas Launcher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>html, body { background: #05050a; }</style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kv2.css">
+</head>
+<body>
+<div id="backdrop"><canvas id="ambient"></canvas><div id="bd-a" class="bd"></div><div id="bd-b" class="bd"></div><div class="bd-shade"></div><canvas id="scene"></canvas><div id="decor"></div><div id="daytint"></div></div>
+<div id="saver" hidden></div>
+
+<header id="top">
+  <div class="brand"><span class="crown"><svg class="crown-svg small" viewBox="0 0 200 140" aria-hidden="true">
+      <path class="c-line" d="M30 100 L18 42 L64 74 L100 20 L136 74 L182 42 L170 100 Z"/>
+      <path class="c-line" d="M30 108 H170 V124 H30 Z"/>
+      <circle class="c-dot" cx="18" cy="36" r="7"/><circle class="c-dot" cx="100" cy="13" r="8"/><circle class="c-dot" cx="182" cy="36" r="7"/>
+      <circle class="c-gem" cx="60" cy="116" r="3.5"/><circle class="c-gem" cx="100" cy="116" r="4.5"/><circle class="c-gem" cx="140" cy="116" r="3.5"/>
+    </svg></span><span class="brand-name">KING VEGAS</span><span class="brand-sub">Launcher</span></div>
+  <nav id="tabs">
+    <button class="tab f" data-view="home">Home</button>
+    <button class="tab f" data-view="favorites">★ Favorites</button>
+    <button class="tab f" data-view="systems">Systems</button>
+    <button class="tab f" data-view="search">Search</button>
+    <button class="tab f" data-view="emulators">Emulators</button>
+    <button class="tab f" data-view="settings">Settings</button>
+  </nav>
+  <div class="top-right"><span id="jobs-pill" hidden></span><button class="btn small f" id="spin-btn" title="Spin the wheel">🎰 Spin</button><button class="btn small f" id="profile-btn" title="Who's playing?"></button><span id="input-pill"></span><span id="clock"></span><button class="btn small f" id="quit-btn">Quit</button></div>
+</header>
+
+<main id="view"></main>
+
+<footer id="hints"></footer>
+<div id="overlays"></div>
+<div id="toasts"></div>
+
+<!-- the opening animation: a neon King Vegas sign switching on -->
+<div id="intro">
+  <canvas id="intro-fx"></canvas>
+  <div class="intro-rays"></div>
+  <div class="intro-sign">
+    <svg class="crown-svg" viewBox="0 0 200 140" aria-hidden="true">
+      <path class="c-line" d="M30 100 L18 42 L64 74 L100 20 L136 74 L182 42 L170 100 Z"/>
+      <path class="c-line" d="M30 108 H170 V124 H30 Z"/>
+      <circle class="c-dot" cx="18" cy="36" r="7"/><circle class="c-dot" cx="100" cy="13" r="8"/><circle class="c-dot" cx="182" cy="36" r="7"/>
+      <circle class="c-gem" cx="60" cy="116" r="3.5"/><circle class="c-gem" cx="100" cy="116" r="4.5"/><circle class="c-gem" cx="140" cy="116" r="3.5"/>
+    </svg>
+    <div class="intro-name" id="intro-name"></div>
+    <div class="intro-sub">LAUNCHER</div>
+    <div class="intro-sweep"></div>
+  </div>
+  <div class="intro-skip">Press any button to skip</div>
+</div>
+
+<script src="engine.js"></script>
+<script src="bridge-xbox.js"></script>
+<script src="bridge-pc.js"></script>
+<script src="boot.js"></script>
+<script src="app.js"></script>
+<script src="fun.js"></script>
+<script src="kv2.js"></script>
+</body>
+</html>

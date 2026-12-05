@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>
+<radialGradient id="bg" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#3d2a00"/><stop offset=".55" stop-color="#120a24"/><stop offset="1" stop-color="#05030c"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbe0b"/><stop offset="1" stop-color="#3d2a00"/></linearGradient>
+<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe0b"/><stop offset="1" stop-color="#3d2a00"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#ffbe0b" stroke-opacity=".09" stroke-width=".6"/></pattern>
+</defs>
+<rect width="100" height="100" fill="url(#bg)"/><rect width="100" height="100" fill="url(#grid)"/>
+<circle cx="50" cy="52" r="30" fill="#ffbe0b" opacity=".22" filter="url(#soft)"/>
+<rect x="34" y="34" width="28" height="52" rx="7" fill="#ffbe0b"/><rect x="40" y="24" width="16" height="10" rx="3" fill="#ddd"/><rect x="44" y="18" width="8" height="6" rx="2" fill="#fdf7ff"/>
+<path d="M34 48h28v18H34z" fill="#0d0820"/><path d="M38 60l6-8 5 6 4-4 5 6" stroke="#ff2e63" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"><path d="M60 20c6-4 12-4 18 0M62 14c8-4 16-2 22 4"/></g>
+<circle cx="70" cy="28" r="2.2" fill="#ff2e63" filter="url(#glow)"/><circle cx="78" cy="22" r="1.8" fill="#4cc9f0" filter="url(#glow)"/><circle cx="82" cy="32" r="1.6" fill="#ffbe0b" filter="url(#glow)"/><rect x="2.5" y="2.5" width="95" height="95" rx="20" fill="none" stroke="url(#rim)" stroke-width="2.2" opacity=".9" filter="url(#glow)"/></svg>

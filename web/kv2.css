@@ -1,0 +1,83 @@
+/* King Vegas 1.0 additions. Uses the theme colours from style.css (--gold, --accent, --panel...). */
+
+/* ---------- Beaten / Mastered stamps ---------- */
+.kv-stamp { position: absolute; left: 8px; bottom: 34px; z-index: 3; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  transform: rotate(-8deg); border: 2px solid currentColor; background: rgba(0, 0, 0, .55); pointer-events: none; }
+.kv-stamp.kv-beaten { color: #5ee08a; }
+.kv-stamp.kv-mastered { color: var(--gold); box-shadow: 0 0 14px rgba(var(--gold-rgb), .55); }
+
+/* ---------- Quick Resume ---------- */
+.kv-resume-pic { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 2; opacity: .92; }
+.card:not(.focus) .kv-resume-pic { filter: saturate(.75) brightness(.8); }
+.kv-resume-tag { position: absolute; right: 8px; top: 8px; z-index: 3; font-size: 11px; font-weight: 800; letter-spacing: .1em; padding: 3px 8px; border-radius: 999px;
+  background: var(--gold); color: #111; }
+.btn.kv-resume { background: rgba(var(--gold-rgb), .18); border-color: rgba(var(--gold-rgb), .6); }
+
+/* ---------- High Roller card ---------- */
+.kv-vip { display: flex; flex-direction: column; gap: 16px; }
+.kv-vip-card { position: relative; border-radius: 22px; padding: 26px 30px; overflow: hidden; color: #fff; min-height: 220px;
+  background: linear-gradient(135deg, #3a2a10, #b8892e 45%, #4a3410); box-shadow: 0 18px 50px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.kv-vip-card::after { content: ''; position: absolute; inset: -40%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .28) 50%, transparent 60%); animation: kv-shine 4.5s ease-in-out infinite; }
+@keyframes kv-shine { 0% { transform: translateX(-60%); } 60%, 100% { transform: translateX(60%); } }
+.kv-tier-bronze { background: linear-gradient(135deg, #2b1a10, #a8642f 50%, #3a2212); }
+.kv-tier-silver { background: linear-gradient(135deg, #2a2d33, #b9c0cc 50%, #3b3f47); color: #111; }
+.kv-tier-gold { background: linear-gradient(135deg, #3a2a10, #e2b34a 50%, #4a3410); color: #1a1205; }
+.kv-tier-platinum { background: linear-gradient(135deg, #1d2a33, #d9eef7 50%, #2a3a44); color: #0c1a22; }
+.kv-tier-diamond { background: linear-gradient(135deg, #0e1f3a, #7fd0ff 50%, #1a2c5a); }
+.kv-tier-highroller { background: linear-gradient(135deg, #12060c, #e0218a 40%, #f6c453 70%, #12060c); }
+.kv-vip-top { display: flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .22em; font-weight: 800; opacity: .85; }
+.kv-vip-crown { font-size: 22px; }
+.kv-vip-name { font-size: 34px; font-weight: 800; margin-top: 18px; letter-spacing: .02em; }
+.kv-vip-tier { font-size: 13px; letter-spacing: .26em; font-weight: 800; opacity: .9; }
+.kv-vip-chips { margin-top: 16px; font-size: 15px; } .kv-vip-chips b { font-size: 30px; }
+.kv-vip-bar { height: 8px; border-radius: 99px; background: rgba(0, 0, 0, .3); margin-top: 10px; overflow: hidden; } .kv-vip-bar i { display: block; height: 100%; background: currentColor; border-radius: 99px; }
+.kv-vip-next { font-size: 12.5px; margin-top: 6px; opacity: .85; }
+
+/* ---------- Casino Floor ---------- */
+.kv-floor { gap: 26px; padding-top: 18px; padding-bottom: 28px; align-items: flex-end; }
+.kv-slot { flex: 0 0 auto; width: 230px; border-radius: 26px 26px 14px 14px; padding: 12px 12px 14px; position: relative; text-align: center; color: #fff;
+  background: linear-gradient(180deg, hsl(var(--h) 70% 42%), hsl(var(--h) 70% 18%)); border: 2px solid hsl(var(--h) 80% 60% / .6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5), inset 0 2px 0 rgba(255, 255, 255, .25); transition: transform .18s ease, box-shadow .18s ease; }
+.kv-slot.focus { transform: translateY(-10px) scale(1.04); box-shadow: 0 0 0 3px var(--gold), 0 0 40px rgba(var(--gold-rgb), .45), 0 24px 50px rgba(0, 0, 0, .55); }
+.kv-marquee { height: 62px; border-radius: 16px 16px 8px 8px; display: flex; align-items: center; justify-content: center; padding: 8px;
+  background: radial-gradient(circle at 50% 0, rgba(255, 255, 255, .35), rgba(0, 0, 0, .35)); border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: 0 0 18px hsl(var(--h) 90% 60% / .6); font-weight: 900; font-size: 20px; letter-spacing: .06em; }
+.kv-marquee img { max-height: 44px; max-width: 100%; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); }
+.kv-slot:not(.focus) .kv-marquee { animation: none; } .kv-slot.focus .kv-marquee { animation: kv-bulbs 1.2s steps(2) infinite; }
+@keyframes kv-bulbs { 50% { box-shadow: 0 0 30px var(--gold); } }
+.kv-window { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 4px; padding: 8px; border-radius: 12px; background: #0a0a0e; box-shadow: inset 0 4px 12px rgba(0, 0, 0, .8); }
+.kv-reel { height: 86px; overflow: hidden; border-radius: 6px; background: #f4f1e8; position: relative; }
+.kv-strip { display: flex; flex-direction: column; }
+.kv-strip img, .kv-reel-name { width: 100%; height: 86px; object-fit: cover; flex: 0 0 86px; }
+.kv-reel-name { display: flex; align-items: center; justify-content: center; color: #222; font-size: 11px; font-weight: 700; padding: 4px; }
+.kv-reel.kv-spin .kv-strip { animation: kv-spin .12s linear infinite; filter: blur(1.5px); }
+.kv-reel.kv-stop .kv-strip { animation: kv-stop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes kv-spin { from { transform: translateY(0); } to { transform: translateY(-172px); } }
+@keyframes kv-stop { from { transform: translateY(-30px); } to { transform: translateY(0); } }
+.kv-lever { position: absolute; right: -16px; top: 70px; width: 10px; height: 80px; border-radius: 6px; background: linear-gradient(90deg, #888, #eee, #888); transform-origin: 50% 100%; transition: transform .25s ease; }
+.kv-lever i { position: absolute; top: -16px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #c00); box-shadow: 0 3px 8px rgba(0, 0, 0, .5); }
+.kv-slot.kv-pulled .kv-lever { transform: scaleY(-.6); }
+.kv-slot-foot { font-size: 13px; opacity: .9; } .kv-slot-foot b { font-size: 15px; }
+
+/* ---------- XMB ---------- */
+.kv-xmb-cats { gap: 10px; align-items: flex-end; }
+.kv-xmb-cat { flex: 0 0 auto; width: 128px; padding: 12px 8px; border-radius: 16px; text-align: center; color: var(--text); background: transparent; border: 0; opacity: .55; transition: opacity .2s, transform .2s; }
+.kv-xmb-cat.picked, .kv-xmb-cat.focus { opacity: 1; transform: scale(1.12); }
+.kv-xmb-cat.focus { background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 2px var(--gold); }
+.kv-xmb-cat img { height: 46px; max-width: 110px; object-fit: contain; }
+.kv-xmb-icon { display: block; font-size: 22px; font-weight: 900; line-height: 46px; }
+.kv-xmb-name { font-size: 12.5px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kv-xmb-body { display: grid; grid-template-columns: minmax(380px, 1fr) 1.2fr; gap: 30px; align-items: start; }
+.kv-xmb-list { gap: 6px; }
+.kv-xmb-item { display: flex; align-items: center; gap: 14px; text-align: left; position: relative; }
+.kv-xmb-item img, .kv-xmb-noart { width: 46px; height: 60px; object-fit: cover; border-radius: 6px; flex: 0 0 auto; }
+.kv-xmb-noart { display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .08); font-weight: 800; }
+.kv-xmb-item .kv-stamp { position: static; transform: none; margin-left: auto; }
+.kv-xmb-hero { position: sticky; top: 10px; }
+
+/* ---------- Cover Flow ---------- */
+.kv-cf-systems { gap: 8px; } .kv-cf-chip { cursor: pointer; } .kv-cf-chip.picked { background: rgba(var(--gold-rgb), .2); border-color: var(--gold); }
+.kv-cf { perspective: 1400px; gap: 0; padding-top: 30px; padding-bottom: 40px; padding-left: 40vw; padding-right: 40vw; }
+.kv-cf .card { --d: 0; margin: 0 -18px; transition: transform .35s ease, filter .35s ease; z-index: calc(20 - max(var(--d), -1 * var(--d)));
+  transform: rotateY(calc(clamp(-1, var(--d), 1) * -55deg)) translateZ(calc(max(var(--d), -1 * var(--d)) * -60px)) scale(.92); filter: brightness(.65); }
+.kv-cf .card.kv-cf-mid { transform: translateZ(80px) scale(1.18); filter: none; margin: 0 26px; }

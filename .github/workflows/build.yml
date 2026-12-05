@@ -1,0 +1,57 @@
+# Builds King Vegas for the PC (KingVegas.exe) and the Xbox (KingVegas Xbox app package).
+name: Build King Vegas
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Engine checks
+        run: node test/unit.test.js
+  pc:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24' }
+      - name: Build KingVegas.exe
+        run: |
+          cd pc && rm -rf web && cp -r ../web web
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o dist/KingVegas.exe .
+      - uses: actions/upload-artifact@v4
+        with: { name: KingVegas-PC, path: pc/dist/KingVegas.exe }
+  xbox:
+    runs-on: windows-2022
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Copy the King Vegas screen into the Xbox app
+        shell: pwsh
+        run: Copy-Item -Recurse -Force web xbox/KingVegasXbox/web
+      - name: Make a signing certificate (Dev Mode accepts any)
+        shell: pwsh
+        run: |
+          $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=KingVegas" -KeyUsage DigitalSignature -FriendlyName "King Vegas" -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $pw = ConvertTo-SecureString -String "kingvegas" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath xbox/kv.pfx -Password $pw | Out-Null
+          Export-Certificate -Cert $cert -FilePath xbox/KingVegas.cer | Out-Null
+      - name: Build the Xbox app
+        shell: pwsh
+        run: |
+          msbuild xbox/KingVegasXbox/KingVegasXbox.csproj /restore /m /p:Configuration=Release /p:Platform=x64 /p:AppxPackageSigningEnabled=true /p:PackageCertificateKeyFile="$PWD\xbox\kv.pfx" /p:PackageCertificatePassword=kingvegas /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /v:minimal
+      - name: Gather the files for the Xbox
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Get-ChildItem -Recurse xbox/dist -Include *.msix,*.appx | ForEach-Object { Copy-Item $_.FullName out/ }
+          Copy-Item xbox/KingVegas.cer out/
+          Get-ChildItem out
+      - uses: actions/upload-artifact@v4
+        with: { name: KingVegas-Xbox, path: out/ }

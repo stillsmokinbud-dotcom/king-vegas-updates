@@ -1,0 +1,7 @@
+pc/web/
+pc/dist/
+xbox/KingVegasXbox/web/
+xbox/KingVegasXbox/bin/
+xbox/KingVegasXbox/obj/
+xbox/dist/
+*.pfx
